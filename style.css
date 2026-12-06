@@ -1,0 +1,1694 @@
+/* An open, sky blue identity for independent work and ideas. */
+
+:root {
+  /* surfaces */
+  --bg: #000000;
+  --surface: #181818;
+  --surface-2: #1f1f1f;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  /* text */
+  --ink: #ffffff;
+  --ink-soft: #a3a3a3;
+  --ink-faint: #737373;
+
+  /* Sky blue keeps links and controls clear against dark surfaces. */
+  --accent: #8bd5ff;
+  --accent-deep: #21658c;
+
+  /* type: one step per Tailwind step, so nothing is invented ad hoc */
+  --fs-xs: 12px;
+  --fs-sm: 14px;
+  --fs-base: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 30px;
+  --fs-4xl: 36px;
+  --fs-5xl: 48px;
+  --fs-6xl: 60px;
+
+  /* spacing scale */
+  --sp-25: 2px;
+  --sp-50: 4px;
+  --sp-75: 8px;
+  --sp-100: 12px;
+  --sp-200: 16px;
+  --sp-300: 24px;
+  --sp-400: 32px;
+  --sp-500: 40px;
+  --sp-600: 48px;
+  --sp-700: 64px;
+  --sp-800: 80px;
+  --sp-900: 96px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-full: 9999px;
+
+  --measure: 68ch;
+  --page-max: 1120px;
+  --page-pad: clamp(24px, 5vw, 64px);
+  --bar-h: 72px;
+
+  /* motion: mass and spring, never a default ease */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --slow: 500ms;
+
+  --sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Geist Mono", ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  /* an anchor never lands underneath the fixed bar */
+  scroll-padding-top: var(--bar-h);
+}
+
+/* anchors glide rather than jump */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+[id] {
+  scroll-margin-top: var(--bar-h);
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--sp-25);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+
+.skip:focus {
+  left: var(--sp-100);
+  top: var(--sp-100);
+  z-index: 60;
+  padding: var(--sp-75) var(--sp-100);
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-full);
+  text-decoration: none;
+  font-size: var(--fs-sm);
+}
+
+/* Any link that is not part of a styled row still has to be readable: without
+   this, an anchor inside a paragraph falls back to the browser's own link
+   colour, which is unreadable on a near black background. */
+a {
+  color: var(--accent);
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+/* -- the sheet: one flat background behind everything -------------------- */
+
+.sheet {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: var(--bg);
+}
+
+.page {
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-pad);
+}
+
+/* -- the bar ------------------------------------------------------------- */
+
+/* Transparent over the top of the page, then solid once you scroll. The
+   script only flips the class; the look lives here. */
+.topbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-300);
+  height: var(--bar-h);
+  padding: 0 var(--page-pad);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--slow) var(--ease),
+    border-color var(--slow) var(--ease);
+}
+
+.topbar--solid {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom-color: var(--line);
+}
+
+.brand {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.brand .role {
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.topbar nav {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--sp-300);
+  /* a long enough nav scrolls sideways on a phone rather than wrapping */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.topbar nav::-webkit-scrollbar {
+  display: none;
+}
+
+.topbar nav a {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--slow) var(--ease);
+}
+
+.topbar nav a:hover,
+.topbar nav a:focus-visible {
+  color: var(--ink);
+}
+
+/* the page (or slide) you are looking at */
+.topbar nav a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.topbar nav a[aria-current]::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: var(--sp-50);
+  background: var(--accent);
+  border-radius: var(--r-full);
+}
+
+/* -- the phone menu ------------------------------------------------------ */
+
+/* Hidden until the script says it can drive it. Without bar.js the nav stays a
+   plain scrollable row, so the links are never behind a button that cannot
+   open. */
+.topbar__menu {
+  display: none;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  cursor: pointer;
+}
+
+.topbar__bars,
+.topbar__bars::before,
+.topbar__bars::after {
+  display: block;
+  width: 16px;
+  height: 2px;
+  border-radius: var(--r-full);
+  background: var(--ink);
+}
+
+.topbar__bars {
+  position: relative;
+}
+
+.topbar__bars::before,
+.topbar__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.topbar__bars::before {
+  top: -5px;
+}
+
+.topbar__bars::after {
+  top: 5px;
+}
+
+/* the lines rotate into an X rather than disappearing */
+.topbar--open .topbar__bars {
+  background: transparent;
+}
+
+.topbar--open .topbar__bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.topbar--open .topbar__bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .topbar__bars,
+  .topbar__bars::before,
+  .topbar__bars::after {
+    transition:
+      transform var(--slow) var(--ease),
+      top var(--slow) var(--ease),
+      background-color var(--slow) var(--ease);
+  }
+}
+
+/* -- buttons ------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-75);
+  padding: var(--sp-75) var(--sp-100);
+  border: 1px solid transparent;
+  border-radius: var(--r-full);
+  font-family: var(--sans);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.btn--primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.btn--ghost {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.topbar .btn {
+  flex: 0 0 auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn {
+    transition:
+      background-color var(--slow) var(--ease),
+      border-color var(--slow) var(--ease),
+      transform var(--slow) var(--ease);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn--ghost:hover {
+    border-color: var(--ink);
+  }
+
+  .btn--primary:hover {
+    background: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  }
+}
+
+/* -- page titles --------------------------------------------------------- */
+
+/* The h1 leads the page, capped so its lines break where the thought breaks,
+   with room above it for the fixed bar. */
+.page-title {
+  margin: 0 0 var(--sp-400);
+  padding-block-start: calc(var(--bar-h) + var(--sp-700));
+  max-width: 22ch;
+  font-size: clamp(var(--fs-3xl), 6vw, var(--fs-6xl));
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.page-title + p {
+  margin-top: calc(var(--sp-400) * -1 + var(--sp-200));
+}
+
+/* -- section headings ---------------------------------------------------- */
+
+.heading {
+  margin: 0 0 var(--sp-200);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.heading--sub {
+  margin-top: var(--sp-600);
+  font-size: var(--fs-lg);
+}
+
+/* a hairline between sections, where the page used to print a row of equals */
+.rule {
+  height: 1px;
+  margin: var(--sp-700) 0 var(--sp-600);
+  background: var(--line);
+  user-select: none;
+}
+
+.rule--thin {
+  background: color-mix(in srgb, var(--line) 60%, transparent);
+  margin-block: var(--sp-500);
+}
+/* -- slides: one screen each, snapping like a deck ----------------------- */
+/* centring with auto margins, so a slide taller than the screen
+   (a narrow phone, say) still starts at its first line instead of being
+   cropped at the top the way `justify-content: center` would crop it */
+.lede {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--fs-lg);
+  color: var(--ink-soft);
+}
+
+.page p {
+  max-width: var(--measure);
+}
+/* aside links: the tour from the title page, the school work from the listing */
+.tour,
+.more {
+  margin: var(--sp-300) 0 0;
+}
+
+.tour a,
+.more a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+}
+
+.tour a:hover,
+.tour a:focus-visible,
+.more a:hover,
+.more a:focus-visible {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* -- where I have worked: a row per job, divided by hairlines ------------ */
+
+.werk {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 78ch;
+}
+
+.werk-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-200);
+  padding: var(--sp-100) 0;
+  border-top: 1px solid var(--line);
+}
+
+.werk-when {
+  flex: 0 0 14ch;
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+}
+
+.werk-what {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* -- prices, what is included, and the questions ------------------------ */
+
+.tagline {
+  margin: 0 0 var(--sp-600);
+  max-width: 24ch;
+  font-size: clamp(var(--fs-3xl), 5vw, var(--fs-5xl));
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.price {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--fs-4xl);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.included {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.included li {
+  position: relative;
+  padding: var(--sp-75) 0 var(--sp-75) var(--sp-300);
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+}
+
+.included li::before {
+  content: "";
+  position: absolute;
+  left: var(--sp-50);
+  top: 1.15em;
+  width: var(--sp-50);
+  height: var(--sp-50);
+  border-radius: var(--r-full);
+  background: var(--ink-faint);
+}
+
+/* -- the five services at a glance --------------------------------------- */
+/* A real table, because it is one: rows of comparable facts. The first column
+   links into the card that sells the thing. */
+
+.offers {
+  width: 100%;
+  max-width: 92ch;
+  margin: var(--sp-500) 0 var(--sp-500);
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.offers caption {
+  margin-bottom: var(--sp-200);
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.offers th,
+.offers td {
+  padding: var(--sp-100) var(--sp-300) var(--sp-100) 0;
+  vertical-align: baseline;
+  border-bottom: 1px solid var(--line);
+}
+
+.offers thead th {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.offers tbody th {
+  font-weight: 500;
+}
+
+.offers th:last-child,
+.offers td:last-child {
+  padding-right: 0;
+}
+
+.offers tbody th a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+}
+
+.offers tbody th a:hover,
+.offers tbody th a:focus-visible {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+.offers__price {
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+/* -- the two branches, each a run of cards ------------------------------- */
+
+.branch {
+  margin-top: var(--sp-700);
+}
+
+.branch > .heading {
+  margin-bottom: var(--sp-50);
+}
+
+.branch__note {
+  margin-bottom: var(--sp-400);
+  color: var(--ink-soft);
+}
+
+/* what the price leaves out, said before the buy button rather than after */
+.excluded {
+  margin: var(--sp-300) 0 0;
+  padding-top: var(--sp-200);
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.excluded__k {
+  margin-right: var(--sp-100);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.price-note {
+  margin: 0 0 var(--sp-300);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.note {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.faq {
+  margin: 0;
+  max-width: var(--measure);
+}
+
+.faq dt {
+  margin-top: var(--sp-400);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+}
+
+.faq dt:first-child {
+  margin-top: 0;
+}
+
+.faq dd {
+  margin: var(--sp-75) 0 0;
+  color: var(--ink-soft);
+}
+
+/* -- plain sections, for pages that are not a deck ----------------------- */
+
+.block {
+  padding-block: var(--sp-800);
+}
+
+.block .heading--sub {
+  margin-top: var(--sp-600);
+}
+
+.block .leaders {
+  max-width: 92ch;
+}
+
+/* -- cards --------------------------------------------------------------- */
+
+.project {
+  padding: var(--sp-400);
+  margin: 0 0 var(--sp-200);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  max-width: 78ch;
+}
+
+.project h3 {
+  margin: 0 0 var(--sp-100);
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.project > p {
+  margin: 0 0 var(--sp-300);
+  color: var(--ink-soft);
+}
+
+.project .price {
+  margin-bottom: var(--sp-200);
+}
+
+.project .links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-100) var(--sp-300);
+  margin-top: var(--sp-400);
+}
+
+.project .links a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+}
+
+.project .links a:hover,
+.project .links a:focus-visible {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* the buy buttons: one clear action per offer */
+.project .links a.buy {
+  padding: var(--sp-100) var(--sp-300);
+  border: 0;
+  border-radius: var(--r-full);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.project .links a.buy:hover,
+.project .links a.buy:focus-visible {
+  background: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  color: var(--bg);
+}
+
+/* -- contact rows ------------------------------------------------------- */
+
+.leaders {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--measure);
+}
+
+.leader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--sp-200);
+  padding: var(--sp-100) 0;
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-sm);
+}
+
+.leader .k {
+  flex: 0 0 auto;
+  min-width: 12ch;
+  color: var(--ink-soft);
+}
+
+.leader .fill {
+  flex: 1 1 auto;
+  min-width: var(--sp-300);
+  height: 1px;
+  background: var(--line);
+}
+
+.leader .v {
+  flex: 0 1 auto;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+}
+
+.leader .v a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+}
+
+.leader .v a:hover,
+.leader .v a:focus-visible {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+}
+
+/* -- footer -------------------------------------------------------------- */
+.eof {
+  margin: 0 0 var(--sp-50);
+  font-size: var(--fs-base);
+  font-weight: 500;
+}
+
+.colophon {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+}
+
+.colophon a {
+  color: var(--ink-soft);
+}
+
+footer .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-200);
+  margin: var(--sp-300) 0 0;
+  font-size: var(--fs-xs);
+}
+
+footer .links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+
+footer .links a:hover,
+footer .links a:focus-visible {
+  color: var(--ink);
+}
+
+/* -- blog ---------------------------------------------------------------- */
+
+.blog-status {
+  min-height: 1.5em;
+  margin: var(--sp-300) 0;
+  color: var(--ink-soft);
+}
+
+.blog-status--success {
+  color: var(--accent);
+}
+
+.blog-status--error {
+  color: #ff8a7b;
+}
+
+.blog-muted,
+.blog-date,
+.blog-caption,
+.blog-draft-meta,
+.blog-field small {
+  color: var(--ink-soft);
+}
+
+.blog-list {
+  display: grid;
+  gap: var(--sp-300);
+  max-width: 78ch;
+}
+
+.blog-card,
+.blog-panel {
+  padding: var(--sp-400);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.blog-card {
+  transition:
+    border-color var(--slow) var(--ease),
+    transform var(--slow) var(--ease);
+}
+
+.blog-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.blog-card-cover,
+.blog-cover,
+.blog-image,
+.blog-upload-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+
+.blog-card-cover {
+  margin-bottom: var(--sp-300);
+  max-height: 360px;
+}
+
+.blog-card-title {
+  margin: 0 0 var(--sp-100);
+  font-size: var(--fs-2xl);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.blog-card-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.blog-card-title a:hover {
+  color: var(--accent);
+}
+
+.blog-date {
+  margin: 0 0 var(--sp-75);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+}
+
+.blog-excerpt,
+.blog-post-excerpt {
+  color: var(--ink-soft);
+  font-size: var(--fs-lg);
+}
+
+.blog-read-link {
+  display: inline-block;
+  margin-top: var(--sp-100);
+  font-weight: 500;
+}
+
+.blog-empty {
+  max-width: 68ch;
+  padding: var(--sp-500);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.blog-article {
+  max-width: 72ch;
+}
+
+.blog-article-content {
+  margin-top: var(--sp-500);
+  font-size: var(--fs-lg);
+  line-height: 1.7;
+}
+
+.blog-article-content > * + * {
+  margin-top: var(--sp-400);
+}
+
+.blog-article-content .blog-section-heading {
+  margin-top: var(--sp-700);
+  font-size: var(--fs-2xl);
+}
+
+.blog-figure {
+  margin: var(--sp-500) 0;
+}
+
+.blog-caption {
+  margin-top: var(--sp-75);
+  font-size: var(--fs-sm);
+}
+
+.blog-video {
+  display: block;
+  width: 100%;
+  max-height: 70vh;
+  border-radius: var(--r-md);
+  background: #000;
+}
+
+.blog-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-300);
+  margin-block: var(--sp-500);
+}
+
+.blog-column {
+  min-width: 0;
+  padding: var(--sp-300);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.blog-column-heading {
+  margin: 0 0 var(--sp-100);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.blog-column .blog-paragraph {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-base);
+}
+
+.blog-login-form {
+  display: grid;
+  gap: var(--sp-200);
+  max-width: 44ch;
+}
+
+.blog-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.7fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: var(--sp-300);
+}
+
+.blog-post-list {
+  position: sticky;
+  top: calc(var(--bar-h) + var(--sp-200));
+}
+
+.blog-panel-heading,
+.blog-writer-bar,
+.blog-blocks-heading,
+.blog-save-row,
+.blog-block-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-200);
+}
+
+.blog-panel-heading .heading,
+.blog-blocks-heading .heading {
+  margin: 0;
+}
+
+.blog-draft-list,
+.blog-block-list {
+  display: grid;
+  gap: var(--sp-100);
+}
+
+.blog-draft-list {
+  margin-top: var(--sp-200);
+}
+
+.blog-draft-item {
+  display: grid;
+  gap: var(--sp-50);
+  width: 100%;
+  padding: var(--sp-100);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.blog-draft-item:hover,
+.blog-draft-item:focus-visible {
+  border-color: var(--accent);
+}
+
+.blog-draft-meta {
+  font-size: var(--fs-xs);
+}
+
+.blog-post-form {
+  display: grid;
+  gap: var(--sp-300);
+}
+
+.blog-field {
+  display: grid;
+  gap: var(--sp-75);
+}
+
+.blog-field label,
+.blog-label {
+  color: var(--ink);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.blog-field input,
+.blog-field textarea,
+.blog-field select,
+.blog-add-control select {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--sp-100) var(--sp-200);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+
+.blog-field textarea {
+  resize: vertical;
+}
+
+.blog-field small {
+  font-size: var(--fs-xs);
+}
+
+.blog-blocks-heading {
+  align-items: end;
+  margin-top: var(--sp-300);
+}
+
+.blog-blocks-heading .blog-muted {
+  margin: var(--sp-75) 0 0;
+  font-size: var(--fs-sm);
+}
+
+.blog-add-control {
+  display: flex;
+  flex: 0 1 320px;
+  align-items: center;
+  gap: var(--sp-75);
+}
+
+.blog-block-card {
+  display: grid;
+  gap: var(--sp-200);
+  padding: var(--sp-300);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--bg);
+}
+
+.blog-block-kind {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.blog-block-actions {
+  display: flex;
+  gap: var(--sp-50);
+}
+
+.blog-icon-button {
+  min-height: 36px;
+  padding: var(--sp-50) var(--sp-100);
+  border: 1px solid var(--line);
+  border-radius: var(--r-full);
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: var(--fs-xs);
+  cursor: pointer;
+}
+
+.blog-icon-button:hover:not(:disabled),
+.blog-icon-button:focus-visible {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.blog-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.blog-icon-button--remove:hover {
+  border-color: #ff8a7b;
+  color: #ff8a7b;
+}
+
+.blog-columns-editor {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-200);
+}
+
+.blog-column-editor {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-100);
+  min-width: 0;
+  padding: var(--sp-200);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+}
+
+.blog-column-editor-title {
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.blog-column-editor .blog-field textarea {
+  min-height: 140px;
+}
+
+.blog-media-editor {
+  display: grid;
+  gap: var(--sp-200);
+}
+
+.blog-upload-preview {
+  max-height: 320px;
+  object-fit: contain;
+}
+
+.blog-upload-status {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.blog-save-row {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin-top: var(--sp-200);
+}
+
+.blog-save-row button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.blog-preview-link {
+  margin-left: auto;
+}
+
+.blog-empty-inline {
+  margin: 0;
+  padding: var(--sp-300);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--r-md);
+  color: var(--ink-soft);
+}
+
+/* -- accounts and comments ----------------------------------------------- */
+
+.blog-comments {
+  margin-top: var(--sp-700);
+  padding-top: var(--sp-400);
+  border-top: 1px solid var(--line);
+}
+
+.comment-list,
+.account-orders {
+  display: grid;
+  gap: var(--sp-200);
+  max-width: 68ch;
+  margin-top: var(--sp-300);
+}
+
+.comment,
+.account-order {
+  padding: var(--sp-300);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.comment-meta {
+  margin: 0 0 var(--sp-100);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+}
+
+.comment-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.comment-body {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.comment-delete {
+  margin-top: var(--sp-200);
+}
+
+.comment-form {
+  display: grid;
+  gap: var(--sp-200);
+  max-width: 68ch;
+  margin-top: var(--sp-300);
+}
+
+.comment-form textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: var(--sp-100) var(--sp-200);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+
+.account-order h3 {
+  margin: 0 0 var(--sp-75);
+  font-size: var(--fs-lg);
+  font-weight: 600;
+}
+
+.account-order-meta {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* -- motion: content arrives, it does not appear ------------------------- */
+
+/* A reveal settles into place; it does not fade in. Anything dimmer than the
+   tokens themselves is not legible on a near black background, so fading text
+   means text that cannot be read while it arrives: an audit cannot tell that
+   apart from text that is simply too dim. The movement carries the reveal. */
+@keyframes reveal {
+  from {
+    translate: 0 var(--sp-100);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* a hairline draws itself across */
+@keyframes wipe-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-title,
+  .lede {
+    animation: reveal var(--slow) var(--ease) both;
+  }
+}
+
+/* -- scroll: sections arrive as they come into view ---------------------- */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rule {
+      transform-origin: left center;
+      animation: wipe-x linear both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 20%;
+    }
+
+    .heading,
+    .tagline {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 6% cover 22%;
+    }
+
+    .project,
+    .leader,
+    .werk-row,
+    .faq dt,
+    .faq dd,
+    .included li,
+    .eof,
+    .colophon {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+  }
+}
+
+/* -- small screens ------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  :root {
+    --bar-h: 60px;
+  }
+
+  .brand .role {
+    display: none;
+  }
+
+  /* the bar keeps its actions, and the nav scrolls if the labels are long */
+  .topbar {
+    gap: var(--sp-200);
+  }
+
+  .project {
+    padding: var(--sp-300);
+  }
+
+  .blog-editor-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blog-post-list {
+    position: static;
+  }
+}
+
+@media (max-width: 639px) {
+  .blog-columns,
+  .blog-columns-editor {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .blog-panel,
+  .blog-card {
+    padding: var(--sp-200);
+  }
+
+  .blog-blocks-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .blog-add-control {
+    flex-basis: auto;
+  }
+
+  /* the comparison table stacks rather than scrolling sideways: each row
+     becomes a small block, and the cells that need a name carry one */
+  .offers {
+    margin-block: var(--sp-400);
+  }
+
+  .offers caption {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--sp-100);
+  }
+
+  .offers thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .offers,
+  .offers tbody,
+  .offers tr,
+  .offers th,
+  .offers td {
+    display: block;
+    width: auto;
+  }
+
+  .offers tr {
+    padding: var(--sp-200) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .offers th,
+  .offers td {
+    padding: 0;
+    border: 0;
+  }
+
+  .offers td[data-label] {
+    color: var(--ink-soft);
+  }
+
+  .offers td[data-label]::before {
+    content: attr(data-label) ": ";
+  }
+
+  .offers__price {
+    margin-block: var(--sp-50);
+    font-size: var(--fs-lg);
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar--enhanced .topbar__menu {
+    display: inline-flex;
+  }
+
+  /* the row would collide with the button, so the panel carries the links */
+  .topbar--enhanced nav {
+    position: fixed;
+    inset: var(--bar-h) 0 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: var(--sp-200) var(--page-pad) var(--sp-600);
+    background: color-mix(in srgb, var(--bg) 96%, transparent);
+    backdrop-filter: blur(16px);
+    overflow-y: auto;
+  }
+
+  .topbar--enhanced.topbar--open nav {
+    display: flex;
+  }
+
+  .topbar--enhanced nav a {
+    padding: var(--sp-200) 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--fs-2xl);
+    color: var(--ink);
+  }
+
+  /* a full width row does not need the current page underline */
+  .topbar--enhanced nav a[aria-current]::after {
+    display: none;
+  }
+
+  /* keep the page's main action in the bar; the name gives up width first */
+  .topbar--enhanced > .btn {
+    display: inline-flex;
+  }
+
+  .topbar--enhanced .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .topbar--open nav a {
+      animation: reveal 350ms var(--ease) both;
+    }
+
+    .topbar--open nav a:nth-child(2) {
+      animation-delay: 50ms;
+    }
+
+    .topbar--open nav a:nth-child(3) {
+      animation-delay: 100ms;
+    }
+  }
+}
+
+@media (max-width: 479px) {
+  .topbar:not(.topbar--enhanced) .btn {
+    display: none;
+  }
+}
+
+/* -- print: it is still a document -------------------------------------- */
+
+@media print {
+  /* a printed page shows everything, so no scroll-driven state may hide it */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .sheet {
+    min-height: 0;
+    background: #fff;
+  }
+
+  /* a printed page carries the bar at the top of the sheet, not floating over it */
+  .topbar {
+    position: static;
+    height: auto;
+    border: 0;
+  }
+
+  .topbar nav,
+  .topbar .btn,
+  .skip {
+    display: none;
+  }
+
+  .project {
+    break-inside: avoid;
+    border-color: #ccc;
+    background: #fff;
+  }
+
+  /* the buy pill would print as a solid black block; on paper it is a label */
+  .project .links a.buy {
+    background: #fff;
+    border: 1px solid #ccc;
+    color: #000;
+  }
+
+  .offers th,
+  .offers td,
+  .offers tr {
+    border-color: #ccc;
+  }
+
+  .price,
+  .included li,
+  .faq dd,
+  .colophon,
+  .lede,
+  .note,
+  .price-note,
+  .excluded,
+  .branch__note,
+  .offers th,
+  .offers td,
+  .offers caption {
+    color: #000;
+  }
+}
+
+/* Freedom is room to read, build and follow your own direction. */
+.freedom-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(160px, 240px);
+  align-items: center;
+  gap: var(--sp-600);
+  padding-top: calc(var(--bar-h) + var(--sp-700));
+  padding-bottom: var(--sp-600);
+}
+.freedom-intro .page-title {
+  padding-top: 0;
+  max-width: 680px;
+  background: linear-gradient(to right, #ffffff, #9b9b9b);
+  background-clip: text;
+  color: transparent;
+}
+.freedom-intro .lede {
+  max-width: 680px;
+}
+.freedom-mark {
+  width: 100%;
+  color: var(--accent);
+}
+.freedom-note {
+  max-width: 680px;
+  margin: var(--sp-600) 0;
+  font-size: var(--fs-3xl);
+  line-height: 1.2;
+  font-weight: 500;
+}
+.blog-introduction {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+.blog-list {
+  gap: var(--sp-400);
+}
+.blog-card {
+  border-radius: var(--r-lg);
+}
+.blog-card-title {
+  overflow-wrap: anywhere;
+}
+.blog-article-content {
+  overflow-wrap: anywhere;
+}
+.btn--primary {
+  background: var(--accent);
+}
+.btn--primary:hover {
+  background: #bce7ff;
+}
+@media (max-width: 767px) {
+  .freedom-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-300);
+  }
+  .freedom-mark {
+    width: 160px;
+    justify-self: end;
+  }
+  .freedom-note {
+    font-size: var(--fs-2xl);
+    line-height: 1.333333;
+  }
+}
+@media print {
+  .freedom-intro .page-title {
+    background: none;
+    color: inherit;
+  }
+  .freedom-mark {
+    display: none;
+  }
+}
+
+.freedom-intro--article {
+  grid-template-columns: minmax(0, 1fr);
+}
+.freedom-mark[hidden] {
+  display: none;
+}

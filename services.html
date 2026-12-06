@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Services — Juan Felipe Diaz Bustamante</title>
+    <meta
+      name="description"
+      content="Five fixed services, from €20 to €500: a website, an API, the whole thing done in one go, a Stripe setup, and AI that does one real job for your business."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Services — Juan Felipe Diaz Bustamante" />
+    <meta
+      property="og:description"
+      content="A website for €100, an API for €200, the whole thing for €500, Stripe for €20, and AI implementation for businesses for €300."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%23ff6b5a'%3E:-)%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#services">skip to services</a>
+
+    <div class="sheet">
+      <div class="page">
+        <header class="topbar">
+          <a class="brand" href="/"
+            >Juan Felipe Diaz Bustamante<span class="role"> — services</span></a
+          >
+          <nav id="topbar-nav" aria-label="site">
+            <a href="https://portfolio.jfdiazbus.workers.dev/home">Portfolio</a>
+            <a href="/services" aria-current="page">Services</a>
+            <a href="https://portfolio.jfdiazbus.workers.dev/school">School</a>
+            <a href="/blog">Blog</a>
+            <a href="/login" data-account-link>Log in</a>
+          </nav>
+          <a
+            class="btn btn--primary"
+            href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"
+            target="_blank"
+            rel="noopener"
+            >Email me</a
+          >
+          <button
+            class="topbar__menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="topbar-nav"
+            aria-label="Menu"
+          >
+            <span class="topbar__bars" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <main>
+          <h1 class="page-title">Services</h1>
+          <p class="lede">
+            Five fixed services in two branches, and every price is on the page before you pay. Pick
+            the branch that fits where you are: something built, or something connected.
+          </p>
+          <p class="tour"><a href="#services">see the five services</a></p>
+
+          <section class="block" id="services" aria-labelledby="sold-title">
+            <div class="rule" aria-hidden="true"></div>
+            <h2 class="heading" id="sold-title">What I sell</h2>
+
+            <p>
+              All five are fixed price and fixed in scope, so you know what you get before you pay.
+              Each card says what the price does not buy, because that is where surprises come from.
+            </p>
+
+            <table class="offers">
+              <caption>
+                The five services, cheapest first
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Service</th>
+                  <th scope="col">Price</th>
+                  <th scope="col">Time</th>
+                  <th scope="col">Best for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><a href="#offer-stripe">Stripe implementation</a></th>
+                  <td class="offers__price">€20</td>
+                  <td data-label="time">one day</td>
+                  <td data-label="best for">payments on a site you already have</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#offer-website">A website</a></th>
+                  <td class="offers__price">€100</td>
+                  <td data-label="time">five working days</td>
+                  <td data-label="best for">one page that says what you do</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#offer-api">An API</a></th>
+                  <td class="offers__price">€200</td>
+                  <td data-label="time">about a week</td>
+                  <td data-label="best for">forms, data, or wiring up another service</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#offer-ai">AI implementation</a></th>
+                  <td class="offers__price">€300</td>
+                  <td data-label="time">one week</td>
+                  <td data-label="best for">one workflow where you lose time</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#offer-whole">The whole website service</a></th>
+                  <td class="offers__price">€500</td>
+                  <td data-label="time">two to three weeks</td>
+                  <td data-label="best for">starting from nothing</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <p class="note">
+              The €500 service is the €100 site and the €200 API, plus the design, the copy and the
+              handover, done in one go with one person to ask. That is what the extra €200 buys.
+            </p>
+
+            <section class="branch" id="software" aria-labelledby="software-title">
+              <h2 class="heading" id="software-title">Software</h2>
+              <p class="branch__note">
+                Websites and the systems behind them. For when you need something built.
+              </p>
+
+              <article class="project" id="offer-website">
+                <h3>A website</h3>
+                <p class="price">€100</p>
+                <p class="price-note">plus tax at checkout</p>
+                <p class="detail">
+                  One page that says what you do, built properly and live on your name.
+                </p>
+                <ul class="included">
+                  <li>Your words and images, laid out properly</li>
+                  <li>Works on phones, loads fast, nothing heavy to maintain</li>
+                  <li>Online on your domain, or a free address if you do not have one</li>
+                  <li>You can change the text yourself afterwards</li>
+                  <li>Five working days once I have your content</li>
+                </ul>
+                <p class="excluded">
+                  <span class="excluded__k">not included</span> the domain, which costs about €10 a
+                  year, hosting past the free tier, and photos or a logo made for you.
+                </p>
+                <p class="links">
+                  <a
+                    class="buy"
+                    href="https://buy.stripe.com/7sY14n4Jn9RYcAS7CA5AQ00"
+                    data-price="price_1URy83FtV5oJWaqwYTOp40qz"
+                    >buy a website, €100</a
+                  >
+                </p>
+              </article>
+
+              <article class="project" id="offer-api">
+                <h3>An API</h3>
+                <p class="price">€200</p>
+                <p class="price-note">plus tax at checkout</p>
+                <p class="detail">A small service behind your page, doing one job well.</p>
+                <ul class="included">
+                  <li>Taking form submissions, storing data, or talking to another service</li>
+                  <li>Deployed and documented, with an example call you can copy</li>
+                  <li>Errors answered clearly, so you are not guessing when something breaks</li>
+                  <li>About a week, once we agree what it has to do</li>
+                </ul>
+                <p class="excluded">
+                  <span class="excluded__k">not included</span> the subscriptions it talks to,
+                  servers or a database past the free tier, and monitoring after handover.
+                </p>
+                <p class="links">
+                  <a
+                    class="buy"
+                    href="https://buy.stripe.com/fZudR9b7L8NUbwO3mk5AQ01"
+                    data-price="price_1URy86FtV5oJWaqwD4iGGeTq"
+                    >buy an API, €200</a
+                  >
+                </p>
+              </article>
+
+              <article class="project" id="offer-whole">
+                <h3>The whole website service</h3>
+                <p class="price">€500</p>
+                <p class="price-note">plus tax at checkout</p>
+                <p class="detail">
+                  From nothing to live, in one go: the €100 site and the €200 API, plus the design
+                  and the copy worked out with you.
+                </p>
+                <ul class="included">
+                  <li>Design, build and the API behind it</li>
+                  <li>Deployed where you want it, with the domain set up</li>
+                  <li>Handover: the code and a written walkthrough of how it works</li>
+                  <li>The site, the copy and the prices thought through together</li>
+                  <li>Two revision rounds instead of one, and two to three weeks to match</li>
+                </ul>
+                <p class="excluded">
+                  <span class="excluded__k">not included</span> logo and brand design, copy beyond
+                  the pages we agree, and the domain and hosting once the free tier runs out.
+                </p>
+                <p class="links">
+                  <a
+                    class="buy"
+                    href="https://buy.stripe.com/8x2fZhfo17JQdEWaOM5AQ02"
+                    data-price="price_1URy83FtV5oJWaqwNlKbhAwD"
+                    >buy the whole service, €500</a
+                  >
+                </p>
+              </article>
+            </section>
+
+            <section class="branch" id="implementations" aria-labelledby="implementations-title">
+              <h2 class="heading" id="implementations-title">Implementations</h2>
+              <p class="branch__note">
+                Wiring up tools you already pay for. For when you need something connected.
+              </p>
+
+              <article class="project" id="offer-stripe">
+                <h3>Stripe implementation</h3>
+                <p class="price">€20</p>
+                <p class="price-note">plus tax at checkout</p>
+                <p class="detail">
+                  Payments on your site, wired up and working, on a site I built or one you already
+                  have. The buttons on this page were done the same way.
+                </p>
+                <ul class="included">
+                  <li>Checkout or payment link set up with Stripe</li>
+                  <li>Tested with a real card in test mode before you go live</li>
+                  <li>Receipt and confirmation email working</li>
+                  <li>One day once I have access to your Stripe account</li>
+                </ul>
+                <p class="excluded">
+                  <span class="excluded__k">not included</span> Stripe's own transaction fees, your
+                  tax registration, and refunds you issue yourself.
+                </p>
+                <p class="links">
+                  <a
+                    class="buy"
+                    href="https://buy.stripe.com/00w7sL1xb5BIeJ04qo5AQ03"
+                    data-price="price_1URzlEFtV5oJWaqwXzKPYPXP"
+                    >buy Stripe implementation, €20</a
+                  >
+                </p>
+              </article>
+
+              <article class="project" id="offer-ai">
+                <h3>AI implementation for businesses</h3>
+                <p class="price">€300</p>
+                <p class="price-note">plus tax at checkout</p>
+                <p class="detail">AI that does one real job for your business, not a demo.</p>
+                <ul class="included">
+                  <li>
+                    One workflow, scoped to where you lose time: inbox, support, quotes, or
+                    reporting
+                  </li>
+                  <li>Connected to your tools and data, with permissions set properly</li>
+                  <li>Tested on your own examples, with a clear way to check its work</li>
+                  <li>Walkthrough for your team, so you can run and improve it without me</li>
+                  <li>One week from the day we agree the task and I have access</li>
+                </ul>
+                <p class="excluded">
+                  <span class="excluded__k">not included</span> the model subscription and what it
+                  costs to run, cleaning your data, and licences for tools you plug in.
+                </p>
+                <p class="links">
+                  <a
+                    class="buy"
+                    href="https://buy.stripe.com/3cI00jb7L8NU0Sa3mk5AQ04"
+                    data-price="price_1URzlPFtV5oJWaqwF1mFUifx"
+                    >buy AI implementation, €300</a
+                  >
+                </p>
+              </article>
+            </section>
+
+            <p class="note">
+              Prices are in euro, and tax is added at checkout where it applies. One revision round
+              on the website, two on the whole service, and a refund if the first draft is wrong for
+              you. Sold by Juan Felipe Diaz Bustamante in Barcelona; the
+              <a href="/terms">terms and privacy page</a> has the rest.
+            </p>
+            <p class="note">
+              You can see the sort of work these services buy on
+              <a href="https://portfolio.jfdiazbus.workers.dev/home">the portfolio</a> and
+              <a href="https://portfolio.jfdiazbus.workers.dev/school">the school page</a>.
+            </p>
+          </section>
+
+          <section class="block" id="faq" aria-labelledby="faq-title">
+            <div class="rule" aria-hidden="true"></div>
+            <h2 class="heading" id="faq-title">Questions I get asked</h2>
+
+            <dl class="faq">
+              <dt>What do you need from me?</dt>
+              <dd>
+                Your words, any images you want to use, and a logo if you have one. If you do not
+                have the text ready, I will draft it from a short call and you edit it.
+              </dd>
+
+              <dt>Can I start with one and add the rest later?</dt>
+              <dd>
+                Yes, and most people do. Start with the €100 site, add the API once you know what it
+                has to do, and add Stripe when you are ready to take payments. Each one is paid on
+                its own and each one stands alone.
+              </dd>
+
+              <dt>Who pays for the domain and hosting?</dt>
+              <dd>
+                You do, at cost, and I quote it before I start. A domain is usually about €10 a
+                year, and the free address costs nothing. Nothing is bought in your name without
+                your say so.
+              </dd>
+
+              <dt>What if I do not like it?</dt>
+              <dd>
+                You get one round of changes on the website, and two on the whole service. If the
+                first draft is completely wrong for you, tell me and I refund it instead of asking
+                you to live with it.
+              </dd>
+
+              <dt>Who owns the code?</dt>
+              <dd>
+                You do, once it is paid for. It is plain HTML, CSS and JavaScript, so any developer
+                can pick it up later without asking me for anything.
+              </dd>
+
+              <dt>What happens if something breaks after handover?</dt>
+              <dd>
+                Message me and I will tell you what it costs before I touch anything. Nothing
+                happens without a price you have agreed to.
+              </dd>
+
+              <dt>What if I need something that is not on the list?</dt>
+              <dd>
+                Email me with what you have in mind. If it fits one of the five, I will point you at
+                it. If it does not, I will tell you what it would cost, or say no rather than sell
+                you something I cannot do well.
+              </dd>
+
+              <dt>Do I need an account anywhere?</dt>
+              <dd>
+                For a website, no. For an API, whatever it talks to decides that, and I will tell
+                you what is needed before starting.
+              </dd>
+
+              <dt>Can I pay differently?</dt>
+              <dd>
+                Payments are single payments through Stripe, by card or whichever other method it
+                offers you, and every payment comes with an invoice. If you need an invoice before
+                you pay, email me and we will sort it out.
+              </dd>
+
+              <dt>What happens after I pay?</dt>
+              <dd>
+                Stripe emails your receipt, I get the order with anything you wrote in it, and I
+                reply within one working day with the first step and any questions I still have.
+              </dd>
+            </dl>
+          </section>
+
+          <section class="block" id="contact" aria-labelledby="contact-title">
+            <div class="rule" aria-hidden="true"></div>
+            <h2 class="heading" id="contact-title">Not sure which one?</h2>
+            <p>
+              Tell me what you are trying to do and I will tell you which branch and service it is.
+            </p>
+            <ul class="leaders">
+              <li class="leader">
+                <span class="k">email</span><span class="fill" aria-hidden="true"></span
+                ><span class="v"
+                  ><a
+                    href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"
+                    target="_blank"
+                    rel="noopener"
+                    >jfdiazbus@gmail.com</a
+                  ></span
+                >
+              </li>
+              <li class="leader">
+                <span class="k">linkedin</span><span class="fill" aria-hidden="true"></span
+                ><span class="v"
+                  ><a href="https://www.linkedin.com/in/juan-felipe-diaz-bustamante/"
+                    >linkedin.com/in/juan-felipe-diaz-bustamante</a
+                  ></span
+                >
+              </li>
+            </ul>
+            <p class="more">
+              <a href="https://portfolio.jfdiazbus.workers.dev/home">back to the portfolio</a>
+            </p>
+          </section>
+        </main>
+
+        <footer class="block">
+          <div class="rule rule--thin" aria-hidden="true"></div>
+          <p class="eof">Thanks for reading! :-)</p>
+          <p class="links">
+            <a href="/services">Services</a>
+            <a href="/terms">Terms and privacy</a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"
+              target="_blank"
+              rel="noopener"
+              >Email</a
+            >
+          </p>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="/bar.js"></script>
+    <script type="module">
+      // Stripe Checkout: intercept buy clicks and create a hosted session
+      for (const link of document.querySelectorAll("a.buy[data-price]")) {
+        link.addEventListener("click", async (event) => {
+          // Leave modified clicks alone: ctrl, cmd, shift and middle click mean
+          // "open this somewhere else", and the href is a working checkout.
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          if (event.button !== 0) return;
+
+          // Allow fallback to Payment Link if JS fails or Stripe is not configured
+          const price = link.dataset.price;
+          if (!price || !price.startsWith("price_")) return;
+          event.preventDefault();
+          link.setAttribute("aria-busy", "true");
+          try {
+            const response = await fetch("/api/create-checkout-session", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ price }),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (data.url) {
+              window.location.href = data.url;
+              return;
+            }
+            // Fallback to Payment Link on error
+            window.location.href = link.href;
+          } catch {
+            window.location.href = link.href;
+          } finally {
+            link.removeAttribute("aria-busy");
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

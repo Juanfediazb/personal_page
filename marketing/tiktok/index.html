@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Services — TikTok</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("./fonts/Inter-Regular.otf") format("opentype");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("./fonts/Inter-Medium.otf") format("opentype");
+        font-weight: 500;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url("./fonts/Inter-SemiBold.otf") format("opentype");
+        font-weight: 600;
+      }
+      @font-face {
+        font-family: Mono;
+        src: url("./fonts/JetBrainsMono-Regular.ttf") format("truetype");
+        font-weight: 400;
+      }
+
+      :root {
+        --bg: #0a0a0a;
+        --ink: #ffffff;
+        --soft: #a3a3a3;
+        --faint: #737373;
+        --accent: #ff6b5a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, sans-serif;
+      }
+
+      .frame {
+        width: 1080px;
+        height: 1920px;
+        padding: 148px 88px 280px;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+      }
+
+      .mark {
+        position: absolute;
+        top: 72px;
+        right: 88px;
+        color: var(--accent);
+        font-family: Mono, ui-monospace, monospace;
+        font-size: 36px;
+        letter-spacing: 0;
+      }
+
+      .index {
+        font-family: Mono, ui-monospace, monospace;
+        font-size: 28px;
+        color: var(--faint);
+        letter-spacing: 0.08em;
+        min-height: 36px;
+      }
+
+      .kicker {
+        margin-top: 28px;
+        color: var(--accent);
+        font-size: 32px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .rule {
+        width: 168px;
+        height: 3px;
+        margin-top: 36px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+
+      h1 {
+        margin-top: 48px;
+        font-size: 132px;
+        font-weight: 500;
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+        max-width: 900px;
+      }
+
+      .price {
+        margin-top: 36px;
+        font-family: Mono, ui-monospace, monospace;
+        font-size: 148px;
+        line-height: 1;
+        color: var(--accent);
+        letter-spacing: -0.04em;
+      }
+
+      .sub {
+        margin-top: auto;
+        font-size: 42px;
+        line-height: 1.25;
+        color: var(--soft);
+        max-width: 820px;
+      }
+
+      .rise {
+        animation: rise 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      .draw {
+        animation: draw 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      }
+
+      @keyframes rise {
+        from {
+          transform: translateY(18px);
+        }
+        to {
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes draw {
+        from {
+          transform: scaleX(0);
+        }
+        to {
+          transform: scaleX(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="frame"></div>
+    <script>
+      const frame = document.getElementById("frame");
+      window.done = false;
+
+      function card(scene) {
+        const title = scene.title
+          ? `<h1 class="rise">${scene.title.replaceAll("\n", "<br />")}</h1>`
+          : "";
+        const price = scene.price ? `<p class="price rise">${scene.price}</p>` : "";
+        const sub = scene.sub ? `<p class="sub rise">${scene.sub}</p>` : `<p class="sub"></p>`;
+        const index = scene.index ? scene.index : "";
+        frame.innerHTML = `
+          <div class="mark">:-)</div>
+          <p class="index">${index}</p>
+          <p class="kicker rise">${scene.kicker || ""}</p>
+          <div class="rule draw"></div>
+          ${title}
+          ${price}
+          ${sub}
+        `;
+      }
+
+      window.play = (scenes) => {
+        window.done = false;
+        const start = performance.now();
+        let shown = -1;
+        const tick = (now) => {
+          const t = (now - start) / 1000;
+          let i = scenes.findIndex((scene) => t < scene.until);
+          if (i === -1) i = scenes.length - 1;
+          if (i !== shown) {
+            shown = i;
+            card(scenes[i]);
+          }
+          if (t >= scenes[scenes.length - 1].until) {
+            window.done = true;
+            return;
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+    </script>
+  </body>
+</html>

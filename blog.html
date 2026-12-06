@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blog — Juan Felipe Diaz</title>
+    <meta
+      name="description"
+      content="Independent ideas on software, creative freedom, and building a web you can make your own."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Blog — Juan Felipe Diaz" />
+    <meta
+      property="og:description"
+      content="Independent ideas on software, creative freedom, and building a web you can make your own."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%23ff6b5a'%3E:-)%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#blog-main">skip to the blog</a>
+    <div class="sheet">
+      <div class="page">
+        <header class="topbar">
+          <a class="brand" href="/">Juan Felipe Diaz<span class="role"> — blog</span></a>
+          <nav id="topbar-nav" aria-label="site">
+            <a href="https://portfolio.jfdiazbus.workers.dev/home">Portfolio</a>
+            <a href="/services">Services</a>
+            <a href="https://portfolio.jfdiazbus.workers.dev/school">School</a>
+            <a href="/blog" aria-current="page">Blog</a>
+            <a href="/login" data-account-link>Log in</a>
+          </nav>
+          <a class="btn btn--primary" href="/blog/write">Write</a>
+          <button
+            class="topbar__menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="topbar-nav"
+            aria-label="Menu"
+          >
+            <span class="topbar__bars" aria-hidden="true"></span>
+          </button>
+        </header>
+        <main id="blog-main">
+          <div class="freedom-intro">
+            <div>
+              <h1 class="page-title">Ideas need<br />room to roam.</h1>
+              <p class="lede blog-introduction">
+                Notes on creative freedom, independent thinking, and building things you can call
+                your own.
+              </p>
+            </div>
+            <svg class="freedom-mark" viewBox="0 0 240 200" fill="none" aria-hidden="true">
+              <circle cx="120" cy="100" r="80" stroke="currentColor" stroke-opacity=".3" />
+              <path
+                d="M24 124 Q72 60 120 100 Q168 36 216 60 M48 156 H192"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+          <div class="blog-status" id="blog-status" role="status" aria-live="polite">
+            Loading posts…
+          </div>
+          <div class="blog-content" id="blog-content"></div>
+        </main>
+        <footer class="block">
+          <div class="rule rule--thin" aria-hidden="true"></div>
+          <p class="eof">Thanks for reading! :-)</p>
+          <p class="links">
+            <a href="/services">Services</a>
+            <a href="/terms">Terms and privacy</a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"
+              target="_blank"
+              rel="noopener"
+              >Email</a
+            >
+          </p>
+        </footer>
+      </div>
+    </div>
+    <script type="module" src="/bar.js"></script>
+    <script type="module" src="/blog.js"></script>
+  </body>
+</html>
