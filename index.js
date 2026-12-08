@@ -93,8 +93,8 @@ export function errorPageHtml({ heading, message, detail = "" }) {
   p { margin: 0 0 16px; color: #a3a3a3; }
   p:last-child { margin-bottom: 0; }
   .detail { font-size: 14px; overflow-wrap: anywhere; }
-  a { color: #8bd5ff; text-underline-offset: 3px; }
-  a:focus-visible { outline: 2px solid #8bd5ff; outline-offset: 2px; }
+  a { color: #7cff6b; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid #7cff6b; outline-offset: 2px; }
 </style>
 </head>
 <body>

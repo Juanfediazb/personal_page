@@ -1,4 +1,4 @@
-/* An open, sky blue identity for independent work and ideas. */
+/* An open, green identity for independent work and ideas. */
 
 :root {
   /* surfaces */
@@ -13,9 +13,9 @@
   --ink-soft: #a3a3a3;
   --ink-faint: #737373;
 
-  /* Sky blue keeps links and controls clear against dark surfaces. */
-  --accent: #8bd5ff;
-  --accent-deep: #21658c;
+  /* Bright green keeps links and controls clear against dark surfaces. */
+  --accent: #7cff6b;
+  --accent-deep: #1f7a3d;
 
   /* type: one step per Tailwind step, so nothing is invented ad hoc */
   --fs-xs: 12px;

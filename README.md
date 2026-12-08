@@ -5,8 +5,8 @@ reader accounts for orders and comments. Plain HTML and CSS, a small Cloudflare
 Worker for the APIs, and a static build for everything else.
 
 The portfolio (the film, the written work and the coursework) is a **separate**
-project at `../portfolio`. This site's pages link to it at
-`https://portfolio.jfdiazbus.workers.dev`; nothing here is served from there.
+project at `../portfolio`. This site no longer links to it; nothing here is
+served from there.
 
 ## The pages
 

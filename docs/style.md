@@ -13,7 +13,7 @@ because something looks wrong, the section you want is probably
   Mono**. There are no other fonts.
 - Flat surfaces, hairlines instead of boxes, no shadows, no background
   gradients, no ASCII decoration.
-- One accent, sky blue. It marks links, the page you are on, the focus ring
+- One accent, bright green. It marks links, the page you are on, the focus ring
   and the primary button.
 - One action per page. The bar carries a single button. Each price carries a
   single buy link.
@@ -49,12 +49,12 @@ Against `--bg` (`#000000`):
 | ------------- | --------- | ----- | ------------------------------------------ |
 | `--ink`       | `#ffffff` | 21:1  | body text, headings                        |
 | `--ink-soft`  | `#a3a3a3` | 8.3:1 | secondary text, labels, the colophon       |
-| `--accent`    | `#8bd5ff` | 13:1  | links, the current page mark, the buttons  |
+| `--accent`    | `#7cff6b` | 16:1  | links, the current page mark, the buttons  |
 | `--ink-faint` | `#737373` | 4.4:1 | marks only: the list dots, never sentences |
 
 Text on the card surface (`--surface`, `#181818`) stays above 7:1, so
 `--ink-soft` remains readable there too. The favicon and the browser theme
-colour use the same black and sky blue as the page.
+colour use the same black and bright green as the page.
 
 Two rules follow from this, and both were learned the hard way:
 
@@ -126,8 +126,7 @@ view())` guard.** Both guards are required.
 
 `/`, `/services`, `/thanks`, `/terms`, `/blog`, `/login`, `/register` and
 `/account` are the same kind of page: one `h1`, then `.block` sections separated
-by hairlines, read by scrolling. The nav links to the parts of this site, and to
-the portfolio on its own domain.
+by hairlines, read by scrolling. The nav links to the parts of this site.
 
 Rules worth keeping:
 
