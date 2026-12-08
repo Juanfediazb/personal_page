@@ -131,12 +131,12 @@ The schema is in `migrations/0003_accounts.sql`.
 
 ## Deploying to Cloudflare
 
-| Field          | Value                                   |
-| -------------- | --------------------------------------- |
-| Worker name    | `personal` — must match `wrangler.toml` |
-| Root directory | `personal_page`                         |
-| Build command  | `pnpm build`                            |
-| Deploy command | `npx wrangler deploy`                   |
+| Field          | Value                                        |
+| -------------- | -------------------------------------------- |
+| Worker name    | `personal-page` — must match `wrangler.toml` |
+| Root directory | `personal_page`                              |
+| Build command  | `pnpm build`                                 |
+| Deploy command | `npx wrangler deploy`                        |
 
 Keep the `[previews]` block in `wrangler.toml`: branch builds run
 `wrangler preview`, and without it they refuse to run.

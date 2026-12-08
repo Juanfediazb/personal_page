@@ -1,6 +1,6 @@
 # Cloudflare Worker: blog API, accounts, Stripe Checkout and static assets.
 # Build the assets with pnpm build, then run pnpm dev:worker or pnpm run deploy.
-name = "personal"
+name = "personal-page"
 main = "./worker.js"
 compatibility_date = "2026-10-15"
 
