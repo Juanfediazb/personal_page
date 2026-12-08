@@ -95,7 +95,7 @@ and apply it deliberately to local, preview and production.
 
 ## Taking payments
 
-`/services` sells five fixed services. The buy buttons are Stripe **Payment
+`/services` sells six fixed services, five of them through Stripe **Payment
 Links**, so there is no secret key in the repository and no Stripe JavaScript
 on the page. The Worker also supports Checkout sessions with account
 attribution, and verifies the webhook signature with `STRIPE_WEBHOOK_SECRET`.
