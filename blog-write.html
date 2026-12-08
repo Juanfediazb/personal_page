@@ -43,111 +43,24 @@
           </button>
         </header>
         <main tabindex="-1" id="writer-main">
-          <h1 class="page-title">Write a post</h1>
-          <p class="lede">
-            Draft it, add media, arrange the sections, then publish when it is ready.
-          </p>
-
-          <section class="blog-panel" id="blog-login" aria-labelledby="login-title">
-            <h2 class="heading" id="login-title">Sign in to write</h2>
-            <p id="blog-config-note" class="blog-muted" hidden>
-              The editor needs an admin password. Add <code>BLOG_ADMIN_PASSWORD</code> and
-              <code>BLOG_SESSION_SECRET</code> to the Worker secrets first.
-            </p>
-            <form id="blog-login-form" class="blog-login-form">
-              <label for="blog-password">Admin password</label>
-              <input
-                id="blog-password"
-                name="password"
-                type="password"
-                autocomplete="current-password"
-                required
-              />
-              <button class="btn btn--primary" type="submit">Sign in</button>
-              <p class="blog-status" id="login-status" role="status" aria-live="polite"></p>
-            </form>
-          </section>
-
-          <section class="blog-writer" id="blog-writer" hidden aria-label="Blog editor">
-            <div class="blog-writer-bar">
-              <p class="blog-status" id="writer-status" role="status" aria-live="polite"></p>
-              <button class="btn btn--ghost" id="logout-button" type="button">Sign out</button>
+          <section class="composer" aria-label="Write a post">
+            <textarea
+              id="post-text"
+              class="composer__textarea"
+              placeholder="What's happening?"
+              rows="6"
+              maxlength="2000"
+            ></textarea>
+            <div class="composer__bar">
+              <span class="composer__count" id="post-count">0 / 2000</span>
+              <button class="btn btn--primary" id="post-button" type="button" disabled>Post</button>
             </div>
-
-            <div class="blog-editor-layout">
-              <aside class="blog-panel blog-post-list" aria-labelledby="posts-title">
-                <div class="blog-panel-heading">
-                  <h2 class="heading" id="posts-title">Your posts</h2>
-                  <button class="btn btn--ghost" id="new-post" type="button">New post</button>
-                </div>
-                <div id="draft-list" class="blog-draft-list"></div>
-              </aside>
-
-              <form id="post-form" class="blog-panel blog-post-form">
-                <input type="hidden" name="id" />
-                <div class="blog-field">
-                  <label for="post-title">Title</label>
-                  <input id="post-title" name="title" maxlength="140" required />
-                </div>
-                <div class="blog-field">
-                  <label for="post-slug">Address</label>
-                  <input id="post-slug" name="slug" maxlength="80" required />
-                  <small
-                    >Letters, numbers and hyphens. The post will live at /blog/your-address.</small
-                  >
-                </div>
-                <div class="blog-field">
-                  <label for="post-excerpt">Short summary</label>
-                  <textarea id="post-excerpt" name="excerpt" rows="3" maxlength="400"></textarea>
-                </div>
-                <div class="blog-field">
-                  <label for="post-template">Starting template</label>
-                  <select id="post-template" name="template">
-                    <option value="article">Article</option>
-                    <option value="project">Project story with two columns</option>
-                    <option value="photo-story">Photo story</option>
-                  </select>
-                  <small
-                    >Choose a template for a new post. Existing post sections stay as they
-                    are.</small
-                  >
-                </div>
-
-                <div class="blog-blocks-heading">
-                  <div>
-                    <h2 class="heading">Sections</h2>
-                    <p class="blog-muted">
-                      Add text, headings, images, video or a two column section.
-                    </p>
-                  </div>
-                  <div class="blog-add-control">
-                    <label class="sr-only" for="new-block-type">Section type</label>
-                    <select id="new-block-type">
-                      <option value="paragraph">Paragraph</option>
-                      <option value="heading">Heading</option>
-                      <option value="image">Image</option>
-                      <option value="video">Video</option>
-                      <option value="columns">Two columns</option>
-                    </select>
-                    <button class="btn btn--ghost" id="add-block" type="button">Add section</button>
-                  </div>
-                </div>
-                <div id="block-list" class="blog-block-list"></div>
-
-                <div class="blog-save-row">
-                  <button class="btn btn--ghost" id="save-draft" type="button">Save draft</button>
-                  <button class="btn btn--primary" id="publish-post" type="button">Publish</button>
-                  <a class="blog-preview-link" id="preview-post" href="/blog">View post</a>
-                </div>
-              </form>
-            </div>
+            <p class="blog-status" id="post-status" role="status" aria-live="polite"></p>
           </section>
         </main>
         <footer class="block">
           <div class="rule rule--thin" aria-hidden="true"></div>
-          <p class="colophon">
-            Only you can write or publish posts. Readers see published posts only.
-          </p>
+          <p class="colophon">Posts are text only. Published when you post.</p>
           <p class="links">
             <a href="/services">Services</a><a href="/blog">Blog</a
             ><a href="/terms">Terms and privacy</a>

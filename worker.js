@@ -660,7 +660,103 @@ async function handleAdminApi(request, env, url) {
 
 async function handlePublicApi(request, env, url) {
   if (!env.DB) return error("Blog database is not configured", 503);
-  if (request.method !== "GET") return error("Method not allowed", 405, { Allow: "GET" });
+
+  if (url.pathname === "/api/blog/posts" && request.method === "POST") {
+    if (!sameOrigin(request)) return error("Request origin could not be verified", 403);
+    const address = request.headers.get("CF-Connecting-IP") || "local";
+    if (await attemptCount(env.DB, "post", address, 20, 60 * 60))
+      return error("Too many posts at once. Wait an hour and try again.", 429);
+
+    let input;
+    try {
+      input = await readJson(request);
+    } catch (cause) {
+      return error(cause.message, cause instanceof RangeError ? 413 : 400);
+    }
+
+    const text = typeof input?.text === "string" ? input.text.trim() : "";
+    if (!text) return error("Write something first", 400);
+    if (text.length > 2000) return error("That post is too long", 400);
+
+    const title = text.split(/\n/)[0].slice(0, 140).trim() || "Untitled";
+    const excerpt = text.slice(0, 400);
+    const baseSlug = slugify(title) || "post";
+
+    let post;
+    try {
+      post = validatePost({
+        title,
+        slug: baseSlug,
+        excerpt,
+        status: "published",
+        template: "article",
+        blocks: [{ type: "paragraph", text }],
+      });
+    } catch (cause) {
+      return error(cause.message, 400);
+    }
+
+    const now = new Date().toISOString();
+    let slug = post.slug;
+    for (let attempt = 0; attempt < 5; attempt += 1) {
+      const existing = await env.DB.prepare("SELECT id FROM blog_posts WHERE slug = ?")
+        .bind(slug)
+        .first();
+      if (!existing) break;
+      slug = `${baseSlug}-${crypto.randomUUID().slice(0, 6)}`;
+      post.slug = slug;
+    }
+
+    const id = crypto.randomUUID();
+    try {
+      await env.DB.prepare(
+        `INSERT INTO blog_posts
+          (id, slug, title, excerpt, status, template, cover_key, blocks_json, created_at, updated_at, published_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+        .bind(
+          id,
+          post.slug,
+          post.title,
+          post.excerpt,
+          post.status,
+          post.template,
+          post.coverKey,
+          JSON.stringify(post.blocks),
+          now,
+          now,
+          now,
+        )
+        .run();
+    } catch (cause) {
+      const message = String(cause?.message || "");
+      if (/unique/i.test(message))
+        return error("That address is already used by another post", 409);
+      return error("The post could not be saved", 500);
+    }
+
+    await recordAttempt(env.DB, "post", address);
+    return json(
+      {
+        post: {
+          id,
+          slug: post.slug,
+          title: post.title,
+          excerpt: post.excerpt,
+          status: post.status,
+          template: post.template,
+          cover_key: post.coverKey,
+          blocks: post.blocks,
+          created_at: now,
+          updated_at: now,
+          published_at: now,
+        },
+      },
+      201,
+    );
+  }
+
+  if (request.method !== "GET") return error("Method not allowed", 405, { Allow: "GET, POST" });
 
   if (url.pathname === "/api/blog/posts") {
     const { results } = await env.DB.prepare(

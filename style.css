@@ -450,18 +450,18 @@ a:focus-visible {
   margin: var(--sp-300) 0 0;
 }
 
-.tour a,
-.more a {
+.tour a:not(.btn),
+.more a:not(.btn) {
   color: var(--ink);
   text-decoration: none;
   border-bottom: 1px solid var(--line-strong);
   padding-bottom: 1px;
 }
 
-.tour a:hover,
-.tour a:focus-visible,
-.more a:hover,
-.more a:focus-visible {
+.tour a:not(.btn):hover,
+.tour a:not(.btn):focus-visible,
+.more a:not(.btn):hover,
+.more a:not(.btn):focus-visible {
   border-bottom-color: var(--accent);
   color: var(--accent);
 }
@@ -795,6 +795,47 @@ footer .links a {
 footer .links a:hover,
 footer .links a:focus-visible {
   color: var(--ink);
+}
+
+.composer {
+  margin-top: calc(var(--bar-h) + var(--sp-600));
+  padding: var(--sp-400);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+
+.composer__textarea {
+  width: 100%;
+  min-height: 160px;
+  padding: var(--sp-200);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.composer__textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.composer__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-200);
+  margin-top: var(--sp-200);
+}
+
+.composer__count {
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+  font-family: var(--mono);
 }
 
 /* -- blog ---------------------------------------------------------------- */

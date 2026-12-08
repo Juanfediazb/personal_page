@@ -66,7 +66,7 @@ videos. Posts are validated content blocks, never raw HTML; the public page
 uses DOM text nodes so a title or paragraph cannot run as a script.
 
 - `/blog` lists published posts, `/blog/<address>` shows one.
-- `/blog/write` is the writing desk. It keeps its own admin password.
+- `/blog/write` is the writing desk. Posts are text only and publish straight away, with no password.
 - Readers with an account can comment on published posts.
 
 ### Local blog development
