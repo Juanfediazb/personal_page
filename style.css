@@ -88,6 +88,7 @@ body {
   font-size: var(--fs-base);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
 }
 
 [id] {
@@ -331,8 +332,10 @@ a:focus-visible {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--sp-75);
-  padding: var(--sp-75) var(--sp-100);
+  min-height: 44px;
+  padding: var(--sp-75) var(--sp-200);
   border: 1px solid transparent;
   border-radius: var(--r-full);
   font-family: var(--sans);
@@ -441,7 +444,7 @@ a:focus-visible {
 .page p {
   max-width: var(--measure);
 }
-/* aside links: the tour from the title page, the school work from the listing */
+/* aside links: the tour from the title page, the listing links */
 .tour,
 .more {
   margin: var(--sp-300) 0 0;
@@ -463,35 +466,6 @@ a:focus-visible {
   color: var(--accent);
 }
 
-/* -- where I have worked: a row per job, divided by hairlines ------------ */
-
-.werk {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 78ch;
-}
-
-.werk-row {
-  display: flex;
-  align-items: baseline;
-  gap: var(--sp-200);
-  padding: var(--sp-100) 0;
-  border-top: 1px solid var(--line);
-}
-
-.werk-when {
-  flex: 0 0 14ch;
-  color: var(--ink-soft);
-  font-family: var(--mono);
-  font-size: var(--fs-sm);
-}
-
-.werk-what {
-  flex: 1 1 auto;
-  min-width: 0;
-}
-
 /* -- prices, what is included, and the questions ------------------------ */
 
 .tagline {
@@ -506,6 +480,7 @@ a:focus-visible {
 .price {
   margin: 0;
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--fs-4xl);
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -590,6 +565,7 @@ a:focus-visible {
 
 .offers__price {
   font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
@@ -865,7 +841,8 @@ footer .links a:focus-visible {
     transform var(--slow) var(--ease);
 }
 
-.blog-card:hover {
+.blog-card:hover,
+.blog-card:focus-within {
   border-color: var(--line-strong);
   transform: translateY(-2px);
 }
@@ -900,7 +877,8 @@ footer .links a:focus-visible {
   text-decoration: none;
 }
 
-.blog-card-title a:hover {
+.blog-card-title a:hover,
+.blog-card-title a:focus-visible {
   color: var(--accent);
 }
 
@@ -1356,7 +1334,6 @@ footer .links a:focus-visible {
 
     .project,
     .leader,
-    .werk-row,
     .faq dt,
     .faq dd,
     .included li,
@@ -1622,9 +1599,7 @@ footer .links a:focus-visible {
 .freedom-intro .page-title {
   padding-top: 0;
   max-width: 680px;
-  background: linear-gradient(to right, #ffffff, #9b9b9b);
-  background-clip: text;
-  color: transparent;
+  color: var(--ink);
 }
 .freedom-intro .lede {
   max-width: 680px;
@@ -1633,13 +1608,7 @@ footer .links a:focus-visible {
   width: 100%;
   color: var(--accent);
 }
-.freedom-note {
-  max-width: 680px;
-  margin: var(--sp-600) 0;
-  font-size: var(--fs-3xl);
-  line-height: 1.2;
-  font-weight: 500;
-}
+
 .blog-introduction {
   max-width: var(--measure);
   color: var(--ink-soft);
@@ -1660,7 +1629,17 @@ footer .links a:focus-visible {
   background: var(--accent);
 }
 .btn--primary:hover {
-  background: #bce7ff;
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+}
+.btn--primary:focus-visible {
+  background: color-mix(in srgb, var(--accent) 82%, var(--ink));
+}
+.offers tbody tr:focus-within {
+  background: var(--surface);
+}
+.offers tbody tr:focus-within th,
+.offers tbody tr:focus-within td {
+  border-bottom-color: var(--accent);
 }
 @media (max-width: 767px) {
   .freedom-intro {
@@ -1671,16 +1650,8 @@ footer .links a:focus-visible {
     width: 160px;
     justify-self: end;
   }
-  .freedom-note {
-    font-size: var(--fs-2xl);
-    line-height: 1.333333;
-  }
 }
 @media print {
-  .freedom-intro .page-title {
-    background: none;
-    color: inherit;
-  }
   .freedom-mark {
     display: none;
   }

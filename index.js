@@ -81,24 +81,28 @@ export function errorPageHtml({ heading, message, detail = "" }) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
 <title>${escapeHtml(heading)}</title>
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #cdc9ba; color: #1b1b18;
-         font: 16px/1.65 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; }
-  .card { max-width: 52ch; margin: 24px; padding: 26px 28px; background: #f0eee6; border: 1px solid rgba(27, 27, 24, 0.3); }
-  h1 { margin: 0 0 12px; font-size: 19px; }
-  p { margin: 0 0 12px; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #000; color: #fff;
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .card { max-width: 52ch; margin: 24px; padding: 32px; background: #181818;
+          border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; }
+  h1 { margin: 0 0 12px; font-size: 24px; letter-spacing: -0.01em; }
+  p { margin: 0 0 16px; color: #a3a3a3; }
   p:last-child { margin-bottom: 0; }
-  .detail { color: #5f5c52; font-size: 14px; overflow-wrap: anywhere; }
-  a { color: #b03024; }
+  .detail { font-size: 14px; overflow-wrap: anywhere; }
+  a { color: #8bd5ff; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid #8bd5ff; outline-offset: 2px; }
 </style>
 </head>
 <body>
-<div class="card">
+<main class="card">
 <h1>${escapeHtml(heading)}</h1>
 <p>${escapeHtml(message)}</p>
-${detail ? `<p class="detail">I looked for ${escapeHtml(detail)}</p>\n` : ""}<p><a href="/">[ back to the personal page ]</a></p>
-</div>
+${detail ? `<p class="detail">I looked for ${escapeHtml(detail)}</p>\n` : ""}<p><a href="/">back to the personal page</a></p>
+</main>
 </body>
 </html>
 `;

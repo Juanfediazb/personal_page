@@ -54,11 +54,17 @@ export function activateMenu(bar, { doc = document, view = globalThis } = {}) {
   const first = nav.querySelector("a");
   const isOpen = () => bar.classList.contains(OPEN);
 
+  button.setAttribute("aria-label", "Open menu");
+
   const setOpen = (open) => {
     bar.classList.toggle(OPEN, open);
     button.setAttribute("aria-expanded", String(open));
-    // the page behind the panel must not scroll under it
+    button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    // the page behind the panel must not scroll under it, or take focus
     doc.body.style.overflow = open ? "hidden" : "";
+    for (const region of doc.querySelectorAll("main, footer")) {
+      if ("inert" in region) region.inert = open;
+    }
   };
 
   const open = () => {
@@ -87,7 +93,7 @@ export function activateMenu(bar, { doc = document, view = globalThis } = {}) {
 
   // a wider window brings the plain row back, so the panel must not stay open
   if (typeof view.matchMedia === "function") {
-    view.matchMedia("(min-width: 768px)").addEventListener("change", (event) => {
+    view.matchMedia("(min-width: 768px)").addEventListener?.("change", (event) => {
       if (event.matches) close();
     });
   }

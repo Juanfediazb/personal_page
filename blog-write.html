@@ -6,7 +6,11 @@
     <title>Write a post — Juan Felipe Diaz</title>
     <meta name="robots" content="noindex, nofollow" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#000000" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%238bd5ff'%3E:-)%3C/text%3E%3C/svg%3E"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -21,12 +25,12 @@
       <div class="page">
         <header class="topbar">
           <a class="brand" href="/blog"
-            >Juan Felipe Diaz<span class="role"> — writing desk</span></a
+            >Juan Felipe Diaz Bustamante<span class="role"> — writing desk</span></a
           >
-          <nav id="topbar-nav" aria-label="site">
-            <a href="/blog">Blog</a>
-            <a href="https://portfolio.jfdiazbus.workers.dev/home">Portfolio</a>
+          <nav id="topbar-nav" aria-label="Site">
             <a href="/services">Services</a>
+            <a href="/blog">Blog</a>
+            <a href="https://portfolio.jfdiazbus.workers.dev/portfolio">Portfolio</a>
           </nav>
           <a class="btn btn--primary" href="/blog">View blog</a>
           <button
@@ -39,7 +43,7 @@
             <span class="topbar__bars" aria-hidden="true"></span>
           </button>
         </header>
-        <main id="writer-main">
+        <main tabindex="-1" id="writer-main">
           <h1 class="page-title">Write a post</h1>
           <p class="lede">
             Draft it, add media, arrange the sections, then publish when it is ready.
@@ -117,8 +121,8 @@
                       Add text, headings, images, video or a two column section.
                     </p>
                   </div>
-                  <label class="blog-add-control">
-                    <span class="sr-only">Section type</span>
+                  <div class="blog-add-control">
+                    <label class="sr-only" for="new-block-type">Section type</label>
                     <select id="new-block-type">
                       <option value="paragraph">Paragraph</option>
                       <option value="heading">Heading</option>
@@ -127,7 +131,7 @@
                       <option value="columns">Two columns</option>
                     </select>
                     <button class="btn btn--ghost" id="add-block" type="button">Add section</button>
-                  </label>
+                  </div>
                 </div>
                 <div id="block-list" class="blog-block-list"></div>
 
@@ -145,7 +149,10 @@
           <p class="colophon">
             Only you can write or publish posts. Readers see published posts only.
           </p>
-          <p class="links"><a href="/blog">Blog</a><a href="/terms">Terms and privacy</a></p>
+          <p class="links">
+            <a href="/services">Services</a><a href="/blog">Blog</a
+            ><a href="/terms">Terms and privacy</a>
+          </p>
         </footer>
       </div>
     </div>

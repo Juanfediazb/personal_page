@@ -9,7 +9,7 @@
       content="The terms for the five fixed services, and what happens to your data: services, delivery, changes, refunds, cancelling, and who owns the code."
     />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Terms and privacy — Juan Felipe Diaz Bustamante" />
     <meta
@@ -18,7 +18,7 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%23ff6b5a'%3E:-)%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%238bd5ff'%3E:-)%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,10 +26,10 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <a class="skip" href="#terms">skip to the terms</a>
+    <a class="skip" href="#terms-main">skip to the terms</a>
 
     <div class="sheet">
       <div class="page">
@@ -37,11 +37,10 @@
           <a class="brand" href="/"
             >Juan Felipe Diaz Bustamante<span class="role"> — terms</span></a
           >
-          <nav id="topbar-nav" aria-label="site">
-            <a href="https://portfolio.jfdiazbus.workers.dev/home">Portfolio</a>
+          <nav id="topbar-nav" aria-label="Site">
             <a href="/services">Services</a>
-            <a href="https://portfolio.jfdiazbus.workers.dev/school">School</a>
             <a href="/blog">Blog</a>
+            <a href="https://portfolio.jfdiazbus.workers.dev/portfolio">Portfolio</a>
             <a href="/login" data-account-link>Log in</a>
           </nav>
           <a
@@ -62,7 +61,7 @@
           </button>
         </header>
 
-        <main>
+        <main tabindex="-1" id="terms-main">
           <h1 class="page-title">Terms and privacy</h1>
 
           <section class="block" id="terms" aria-labelledby="who-title">
@@ -342,7 +341,7 @@
               </li>
             </ul>
             <p class="more">
-              <a href="https://portfolio.jfdiazbus.workers.dev/home">back to the portfolio</a>
+              <a href="https://portfolio.jfdiazbus.workers.dev/portfolio">back to the portfolio</a>
             </p>
           </section>
         </main>
@@ -352,6 +351,7 @@
           <p class="eof">Thanks for reading! :-)</p>
           <p class="links">
             <a href="/services">Services</a>
+            <a href="/blog">Blog</a>
             <a href="/terms">Terms and privacy</a>
             <a
               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"

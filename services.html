@@ -9,7 +9,7 @@
       content="Five fixed services, from €20 to €500: a website, an API, the whole thing done in one go, a Stripe setup, and AI that does one real job for your business."
     />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#000000" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Services — Juan Felipe Diaz Bustamante" />
     <meta
@@ -18,7 +18,7 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0a0a'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%23ff6b5a'%3E:-)%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%238bd5ff'%3E:-)%3C/text%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,10 +26,10 @@
       href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <a class="skip" href="#services">skip to services</a>
+    <a class="skip" href="#services-main">skip to services</a>
 
     <div class="sheet">
       <div class="page">
@@ -37,11 +37,10 @@
           <a class="brand" href="/"
             >Juan Felipe Diaz Bustamante<span class="role"> — services</span></a
           >
-          <nav id="topbar-nav" aria-label="site">
-            <a href="https://portfolio.jfdiazbus.workers.dev/home">Portfolio</a>
+          <nav id="topbar-nav" aria-label="Site">
             <a href="/services" aria-current="page">Services</a>
-            <a href="https://portfolio.jfdiazbus.workers.dev/school">School</a>
             <a href="/blog">Blog</a>
+            <a href="https://portfolio.jfdiazbus.workers.dev/portfolio">Portfolio</a>
             <a href="/login" data-account-link>Log in</a>
           </nav>
           <a
@@ -62,7 +61,7 @@
           </button>
         </header>
 
-        <main>
+        <main tabindex="-1" id="services-main">
           <h1 class="page-title">Services</h1>
           <p class="lede">
             Five fixed services in two branches, and every price is on the page before you pay. Pick
@@ -79,48 +78,54 @@
               Each card says what the price does not buy, because that is where surprises come from.
             </p>
 
-            <table class="offers">
+            <table class="offers" role="table">
               <caption>
                 The five services, cheapest first
               </caption>
-              <thead>
-                <tr>
-                  <th scope="col">Service</th>
-                  <th scope="col">Price</th>
-                  <th scope="col">Time</th>
-                  <th scope="col">Best for</th>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Service</th>
+                  <th scope="col" role="columnheader">Price</th>
+                  <th scope="col" role="columnheader">Time</th>
+                  <th scope="col" role="columnheader">Best for</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr>
-                  <th scope="row"><a href="#offer-stripe">Stripe implementation</a></th>
-                  <td class="offers__price">€20</td>
-                  <td data-label="time">one day</td>
-                  <td data-label="best for">payments on a site you already have</td>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader">
+                    <a href="#offer-stripe">Stripe implementation</a>
+                  </th>
+                  <td class="offers__price" role="cell">€20</td>
+                  <td data-label="time" role="cell">one day</td>
+                  <td data-label="best for" role="cell">payments on a site you already have</td>
                 </tr>
-                <tr>
-                  <th scope="row"><a href="#offer-website">A website</a></th>
-                  <td class="offers__price">€100</td>
-                  <td data-label="time">five working days</td>
-                  <td data-label="best for">one page that says what you do</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader"><a href="#offer-website">A website</a></th>
+                  <td class="offers__price" role="cell">€100</td>
+                  <td data-label="time" role="cell">five working days</td>
+                  <td data-label="best for" role="cell">one page that says what you do</td>
                 </tr>
-                <tr>
-                  <th scope="row"><a href="#offer-api">An API</a></th>
-                  <td class="offers__price">€200</td>
-                  <td data-label="time">about a week</td>
-                  <td data-label="best for">forms, data, or wiring up another service</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader"><a href="#offer-api">An API</a></th>
+                  <td class="offers__price" role="cell">€200</td>
+                  <td data-label="time" role="cell">about a week</td>
+                  <td data-label="best for" role="cell">
+                    forms, data, or wiring up another service
+                  </td>
                 </tr>
-                <tr>
-                  <th scope="row"><a href="#offer-ai">AI implementation</a></th>
-                  <td class="offers__price">€300</td>
-                  <td data-label="time">one week</td>
-                  <td data-label="best for">one workflow where you lose time</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader"><a href="#offer-ai">AI implementation</a></th>
+                  <td class="offers__price" role="cell">€300</td>
+                  <td data-label="time" role="cell">one week</td>
+                  <td data-label="best for" role="cell">one workflow where you lose time</td>
                 </tr>
-                <tr>
-                  <th scope="row"><a href="#offer-whole">The whole website service</a></th>
-                  <td class="offers__price">€500</td>
-                  <td data-label="time">two to three weeks</td>
-                  <td data-label="best for">starting from nothing</td>
+                <tr role="row">
+                  <th scope="row" role="rowheader">
+                    <a href="#offer-whole">The whole website service</a>
+                  </th>
+                  <td class="offers__price" role="cell">€500</td>
+                  <td data-label="time" role="cell">two to three weeks</td>
+                  <td data-label="best for" role="cell">starting from nothing</td>
                 </tr>
               </tbody>
             </table>
@@ -159,7 +164,7 @@
                     class="buy"
                     href="https://buy.stripe.com/7sY14n4Jn9RYcAS7CA5AQ00"
                     data-price="price_1URy83FtV5oJWaqwYTOp40qz"
-                    >buy a website, €100</a
+                    >Buy a website, €100</a
                   >
                 </p>
               </article>
@@ -184,7 +189,7 @@
                     class="buy"
                     href="https://buy.stripe.com/fZudR9b7L8NUbwO3mk5AQ01"
                     data-price="price_1URy86FtV5oJWaqwD4iGGeTq"
-                    >buy an API, €200</a
+                    >Buy an API, €200</a
                   >
                 </p>
               </article>
@@ -213,7 +218,7 @@
                     class="buy"
                     href="https://buy.stripe.com/8x2fZhfo17JQdEWaOM5AQ02"
                     data-price="price_1URy83FtV5oJWaqwNlKbhAwD"
-                    >buy the whole service, €500</a
+                    >Buy the whole service, €500</a
                   >
                 </p>
               </article>
@@ -248,7 +253,7 @@
                     class="buy"
                     href="https://buy.stripe.com/00w7sL1xb5BIeJ04qo5AQ03"
                     data-price="price_1URzlEFtV5oJWaqwXzKPYPXP"
-                    >buy Stripe implementation, €20</a
+                    >Buy Stripe implementation, €20</a
                   >
                 </p>
               </article>
@@ -277,7 +282,7 @@
                     class="buy"
                     href="https://buy.stripe.com/3cI00jb7L8NU0Sa3mk5AQ04"
                     data-price="price_1URzlPFtV5oJWaqwF1mFUifx"
-                    >buy AI implementation, €300</a
+                    >Buy AI implementation, €300</a
                   >
                 </p>
               </article>
@@ -291,8 +296,7 @@
             </p>
             <p class="note">
               You can see the sort of work these services buy on
-              <a href="https://portfolio.jfdiazbus.workers.dev/home">the portfolio</a> and
-              <a href="https://portfolio.jfdiazbus.workers.dev/school">the school page</a>.
+              <a href="https://portfolio.jfdiazbus.workers.dev/portfolio">the portfolio</a>.
             </p>
           </section>
 
@@ -396,7 +400,7 @@
               </li>
             </ul>
             <p class="more">
-              <a href="https://portfolio.jfdiazbus.workers.dev/home">back to the portfolio</a>
+              <a href="https://portfolio.jfdiazbus.workers.dev/portfolio">back to the portfolio</a>
             </p>
           </section>
         </main>
@@ -406,6 +410,7 @@
           <p class="eof">Thanks for reading! :-)</p>
           <p class="links">
             <a href="/services">Services</a>
+            <a href="/blog">Blog</a>
             <a href="/terms">Terms and privacy</a>
             <a
               href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"
@@ -419,15 +424,11 @@
     </div>
     <script type="module" src="/bar.js"></script>
     <script type="module">
-      // Stripe Checkout: intercept buy clicks and create a hosted session
       for (const link of document.querySelectorAll("a.buy[data-price]")) {
         link.addEventListener("click", async (event) => {
-          // Leave modified clicks alone: ctrl, cmd, shift and middle click mean
-          // "open this somewhere else", and the href is a working checkout.
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           if (event.button !== 0) return;
 
-          // Allow fallback to Payment Link if JS fails or Stripe is not configured
           const price = link.dataset.price;
           if (!price || !price.startsWith("price_")) return;
           event.preventDefault();
@@ -443,7 +444,6 @@
               window.location.href = data.url;
               return;
             }
-            // Fallback to Payment Link on error
             window.location.href = link.href;
           } catch {
             window.location.href = link.href;

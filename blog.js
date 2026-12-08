@@ -95,15 +95,18 @@ function renderListing(posts) {
     heading.append(link);
     card.append(heading);
     if (post.excerpt) card.append(element("p", "blog-excerpt", post.excerpt));
-    card.append(element("a", "blog-read-link", "Read the post"));
-    card.querySelector(".blog-read-link").href = `/blog/${encodeURIComponent(post.slug)}`;
+    const read = element("a", "blog-read-link", "Read the post");
+    read.href = `/blog/${encodeURIComponent(post.slug)}`;
+    read.setAttribute("aria-hidden", "true");
+    read.tabIndex = -1;
+    card.append(read);
     list.append(card);
   }
   root.replaceChildren(list);
 }
 
 function renderPost(post) {
-  document.title = `${post.title} — Juan Felipe Diaz`;
+  document.title = `${post.title} — Juan Felipe Diaz Bustamante`;
   document.querySelector('meta[name="description"]').content = post.excerpt || post.title;
   document.querySelector('meta[property="og:title"]').content = document.title;
   document.querySelector('meta[property="og:description"]').content = post.excerpt || post.title;

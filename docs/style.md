@@ -13,7 +13,8 @@ because something looks wrong, the section you want is probably
   Mono**. There are no other fonts.
 - Flat surfaces, hairlines instead of boxes, no shadows, no background
   gradients, no ASCII decoration.
-- One accent, red. It marks links, the page you are on, and the focus ring.
+- One accent, sky blue. It marks links, the page you are on, the focus ring
+  and the primary button.
 - One action per page. The bar carries a single button. Each price carries a
   single buy link.
 - Every value comes from a token. Nothing below the token block invents a size, a
@@ -42,14 +43,18 @@ below.
 
 ## Colour, and the contrast floor
 
-Against `--bg` (`#0a0a0a`):
+Against `--bg` (`#000000`):
 
-| Token         | Value     | Ratio  | Used for                                   |
-| ------------- | --------- | ------ | ------------------------------------------ |
-| `--ink`       | `#ffffff` | 19.7:1 | body text, headings, the primary button    |
-| `--ink-soft`  | `#a3a3a3` | 7.8:1  | secondary text, labels, the colophon       |
-| `--accent`    | `#ff6b5a` | 7.0:1  | links, the current page mark, focus        |
-| `--ink-faint` | `#737373` | 4.1:1  | marks only: the list dots, never sentences |
+| Token         | Value     | Ratio | Used for                                   |
+| ------------- | --------- | ----- | ------------------------------------------ |
+| `--ink`       | `#ffffff` | 21:1  | body text, headings                        |
+| `--ink-soft`  | `#a3a3a3` | 8.3:1 | secondary text, labels, the colophon       |
+| `--accent`    | `#8bd5ff` | 13:1  | links, the current page mark, the buttons  |
+| `--ink-faint` | `#737373` | 4.4:1 | marks only: the list dots, never sentences |
+
+Text on the card surface (`--surface`, `#181818`) stays above 7:1, so
+`--ink-soft` remains readable there too. The favicon and the browser theme
+colour use the same black and sky blue as the page.
 
 Two rules follow from this, and both were learned the hard way:
 
@@ -96,8 +101,9 @@ it does two things:
 - **The menu** is an enhancement. The button is hidden by CSS until the script
   adds `topbar--enhanced`, so without the script the nav stays the scrollable row
   of links it already was: nothing is ever locked behind a button that cannot
-  open. Focus moves into the panel and back, Escape closes it, and the page
-  behind is prevented from scrolling.
+  open. Focus moves into the panel and back, Escape closes it, the page behind
+  is made inert and cannot scroll, and the button label changes between open and
+  closed.
 
 To add a bar item, add it to the `nav` on **every** page (the nav is a site nav,
 not a per page one) and mark the current page with `aria-current="page"`. Check
@@ -142,7 +148,7 @@ does the travelling.
 ## Adding a page
 
 1. Copy a document page (`terms.html` is the newest and simplest).
-2. The head: `color-scheme: dark`, `theme-color: #0a0a0a`, the dark favicon, the
+2. The head: `color-scheme: dark`, `theme-color: #000000`, the dark favicon, the
    Geist font link, `style.css`.
 3. The bar: brand, the site nav, one `.btn`, the menu button. Mark the current
    page.
