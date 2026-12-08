@@ -707,7 +707,7 @@ async function handlePublicApi(request, env, url) {
       post.slug = slug;
     }
 
-    const id = crypto.randomUUID();
+    const id = post.id;
     try {
       await env.DB.prepare(
         `INSERT INTO blog_posts
