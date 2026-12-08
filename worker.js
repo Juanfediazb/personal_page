@@ -761,13 +761,85 @@ async function handlePublicApi(request, env, url) {
     );
   }
 
+  const voteMatch = url.pathname.match(/^\/api\/blog\/posts\/([^/]+)\/vote$/);
+  if (voteMatch && request.method === "POST") {
+    if (!sameOrigin(request)) return error("Request origin could not be verified", 403);
+    const user = await sessionUser(request, env);
+    if (!user) return error("Sign in to vote", 401);
+    const slug = decodeSlug(voteMatch[1]);
+    if (!slug) return error("Invalid post address", 400);
+    const post = await env.DB.prepare(
+      "SELECT slug FROM blog_posts WHERE slug = ? AND status = 'published'",
+    )
+      .bind(slug)
+      .first();
+    if (!post) return error("Post not found", 404);
+    if (await attemptCount(env.DB, "vote", user.id, 60, 60 * 60))
+      return error("That is a lot of voting. Wait a while and try again.", 429);
+
+    let input;
+    try {
+      input = await readJson(request);
+    } catch (cause) {
+      return error(cause.message, cause instanceof RangeError ? 413 : 400);
+    }
+    const value = Number(input?.value);
+    if (value !== 1 && value !== -1 && value !== 0)
+      return error("Vote must be like, dislike, or none", 400);
+
+    const now = new Date().toISOString();
+    if (value === 0) {
+      await env.DB.prepare("DELETE FROM blog_post_votes WHERE post_slug = ? AND user_id = ?")
+        .bind(slug, user.id)
+        .run();
+    } else {
+      await env.DB.prepare(
+        `INSERT INTO blog_post_votes (post_slug, user_id, value, created_at)
+         VALUES (?, ?, ?, ?)
+         ON CONFLICT(post_slug, user_id) DO UPDATE SET value = excluded.value`,
+      )
+        .bind(slug, user.id, value, now)
+        .run();
+    }
+    await recordAttempt(env.DB, "vote", user.id);
+
+    const counts = await env.DB.prepare(
+      "SELECT (SELECT COUNT(*) FROM blog_post_votes WHERE post_slug = ? AND value = 1) AS like_count, (SELECT COUNT(*) FROM blog_post_votes WHERE post_slug = ? AND value = -1) AS dislike_count",
+    )
+      .bind(slug, slug)
+      .first();
+    return json(
+      {
+        like_count: Number(counts?.like_count || 0),
+        dislike_count: Number(counts?.dislike_count || 0),
+        user_vote: value === 0 ? 0 : value,
+      },
+      200,
+    );
+  }
+
   if (request.method !== "GET") return error("Method not allowed", 405, { Allow: "GET, POST" });
 
   if (url.pathname === "/api/blog/posts") {
     const { results } = await env.DB.prepare(
-      "SELECT p.slug, p.title, p.excerpt, p.template, p.cover_key, p.published_at, p.user_id, u.name AS author_name, u.id AS author_id FROM blog_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT 100",
+      "SELECT p.slug, p.title, p.excerpt, p.template, p.cover_key, p.published_at, p.user_id, u.name AS author_name, u.id AS author_id, (SELECT COUNT(*) FROM blog_post_votes v WHERE v.post_slug = p.slug AND v.value = 1) AS like_count, (SELECT COUNT(*) FROM blog_post_votes v WHERE v.post_slug = p.slug AND v.value = -1) AS dislike_count FROM blog_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT 100",
     ).all();
-    return json({ posts: results || [] }, 200, { "Cache-Control": "public, max-age=60" });
+    const posts = results || [];
+    const user = await sessionUser(request, env);
+    if (user && posts.length) {
+      const slugs = posts.map((post) => post.slug);
+      const placeholders = slugs.map(() => "?").join(",");
+      const { results: votes } = await env.DB.prepare(
+        `SELECT post_slug, value FROM blog_post_votes WHERE user_id = ? AND post_slug IN (${placeholders})`,
+      )
+        .bind(user.id, ...slugs)
+        .all();
+      const bySlug = new Map((votes || []).map((vote) => [vote.post_slug, vote.value]));
+      for (const post of posts) post.user_vote = bySlug.get(post.slug) || 0;
+    } else {
+      for (const post of posts) post.user_vote = 0;
+    }
+    return json({ posts }, 200, { "Cache-Control": "public, max-age=60" });
   }
 
   const match = url.pathname.match(/^\/api\/blog\/posts\/([^/]+)$/);
@@ -775,11 +847,21 @@ async function handlePublicApi(request, env, url) {
     const slug = decodeSlug(match[1]);
     if (!slug) return error("Post not found", 404);
     const row = await env.DB.prepare(
-      "SELECT p.slug, p.title, p.excerpt, p.template, p.cover_key, p.blocks_json, p.created_at, p.updated_at, p.published_at, p.user_id, u.name AS author_name, u.id AS author_id FROM blog_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.slug = ? AND p.status = 'published'",
+      "SELECT p.slug, p.title, p.excerpt, p.template, p.cover_key, p.blocks_json, p.created_at, p.updated_at, p.published_at, p.user_id, u.name AS author_name, u.id AS author_id, (SELECT COUNT(*) FROM blog_post_votes v WHERE v.post_slug = p.slug AND v.value = 1) AS like_count, (SELECT COUNT(*) FROM blog_post_votes v WHERE v.post_slug = p.slug AND v.value = -1) AS dislike_count FROM blog_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.slug = ? AND p.status = 'published'",
     )
       .bind(slug)
       .first();
     if (!row) return error("Post not found", 404);
+    const user = await sessionUser(request, env);
+    row.user_vote = 0;
+    if (user) {
+      const vote = await env.DB.prepare(
+        "SELECT value FROM blog_post_votes WHERE post_slug = ? AND user_id = ?",
+      )
+        .bind(slug, user.id)
+        .first();
+      row.user_vote = vote?.value || 0;
+    }
     return json({ post: postFromRow(row) }, 200, { "Cache-Control": "public, max-age=60" });
   }
 
@@ -1044,6 +1126,7 @@ async function handleAccountApi(request, env, url) {
     }
 
     await env.DB.prepare("DELETE FROM blog_comments WHERE user_id = ?").bind(user.id).run();
+    await env.DB.prepare("DELETE FROM blog_post_votes WHERE user_id = ?").bind(user.id).run();
     await env.DB.prepare("UPDATE blog_posts SET user_id = NULL WHERE user_id = ?")
       .bind(user.id)
       .run();

@@ -848,6 +848,17 @@ footer .links a:focus-visible {
   content: "Posting as ";
 }
 
+.blog-votes {
+  display: flex;
+  gap: var(--sp-200);
+  margin: var(--sp-200) 0;
+}
+
+.blog-vote--active {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
 /* -- blog ---------------------------------------------------------------- */
 
 .blog-status {
@@ -867,6 +878,7 @@ footer .links a:focus-visible {
 .blog-muted,
 .blog-date,
 .blog-author,
+.blog-votes-summary,
 .blog-caption,
 .blog-draft-meta,
 .blog-field small {

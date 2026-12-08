@@ -96,6 +96,13 @@ function renderListing(posts) {
     heading.append(link);
     card.append(heading);
     if (post.excerpt) card.append(element("p", "blog-excerpt", post.excerpt));
+    card.append(
+      element(
+        "p",
+        "blog-votes-summary",
+        `${post.like_count || 0} likes · ${post.dislike_count || 0} dislikes`,
+      ),
+    );
     const read = element("a", "blog-read-link", "Read the post");
     read.href = `/blog/${encodeURIComponent(post.slug)}`;
     read.setAttribute("aria-hidden", "true");
@@ -121,6 +128,61 @@ function renderPost(post) {
   const date = element("p", "blog-date", dateLabel(post.published_at));
   article.append(date);
   if (post.author_name) article.append(element("p", "blog-author", `by ${post.author_name}`));
+
+  const voteBox = element("div", "blog-votes");
+  const likeBtn = element("button", "btn btn--ghost blog-vote", `Like ${post.like_count || 0}`);
+  likeBtn.type = "button";
+  const dislikeBtn = element(
+    "button",
+    "btn btn--ghost blog-vote",
+    `Dislike ${post.dislike_count || 0}`,
+  );
+  dislikeBtn.type = "button";
+  voteBox.append(likeBtn, dislikeBtn);
+  article.append(voteBox);
+
+  let currentVote = post.user_vote || 0;
+  let likeCount = post.like_count || 0;
+  let dislikeCount = post.dislike_count || 0;
+  function refreshVotes() {
+    likeBtn.textContent = `Like ${likeCount}`;
+    dislikeBtn.textContent = `Dislike ${dislikeCount}`;
+    likeBtn.classList.toggle("blog-vote--active", currentVote === 1);
+    dislikeBtn.classList.toggle("blog-vote--active", currentVote === -1);
+  }
+  refreshVotes();
+
+  async function sendVote(value) {
+    const response = await fetch(`/api/blog/posts/${encodeURIComponent(post.slug)}/vote`, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ value }),
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Could not vote");
+    return result;
+  }
+
+  async function handleVote(value) {
+    const next = currentVote === value ? 0 : value;
+    try {
+      const result = await sendVote(next);
+      likeCount = result.like_count;
+      dislikeCount = result.dislike_count;
+      currentVote = result.user_vote;
+      refreshVotes();
+    } catch (cause) {
+      if (/sign in/i.test(cause.message)) {
+        window.location.href = `/login?next=${encodeURIComponent(location.pathname)}`;
+        return;
+      }
+      window.alert(cause.message);
+    }
+  }
+  likeBtn.addEventListener("click", () => handleVote(1));
+  dislikeBtn.addEventListener("click", () => handleVote(-1));
+
   if (post.excerpt) article.append(element("p", "blog-post-excerpt", post.excerpt));
   if (post.cover_key) {
     const cover = element("img", "blog-cover");
