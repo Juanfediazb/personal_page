@@ -36,9 +36,9 @@ because something looks wrong, the section you want is probably
 These tokens are the single source of truth for the look. The portfolio keeps
 its own copy of `style.css`; change both when you change a shared value.
 
-Three tests in `test/style.test.js` keep this honest: every `var(--x)` used is
-defined, the type scale is the list above and nothing else, and the text colours
-clear the contrast floor below.
+Three rules keep this honest: every `var(--x)` used is defined, the type scale is
+the list above and nothing else, and the text colours clear the contrast floor
+below.
 
 ## Colour, and the contrast floor
 
@@ -55,7 +55,7 @@ Two rules follow from this, and both were learned the hard way:
 
 1. **Text never goes below full opacity.** Anything dimmer than the tokens is by
    definition below the floor. The reveal animation moves, it does not fade, for
-   exactly this reason. A test asserts the keyframe never touches `opacity`.
+   exactly this reason, and its keyframe never touches `opacity`.
 2. **A bare link needs to be styled.** A link inside a paragraph that is not part
    of a styled row falls back to the browser's own link colour, which is
    unreadable on near black. The top of the stylesheet styles `a` for that case.
@@ -69,7 +69,7 @@ worth being sparing with.
 The type scale is the only place a size may come from, and both `clamp()` calls
 interpolate **between** two scale steps rather than inventing one.
 
-Copy rules, enforced on the pages by tests:
+Copy rules for every page:
 
 - No hyphens inside sentences. "five working days", not "five-day turnaround".
 - Sentence case headings.
@@ -100,9 +100,9 @@ it does two things:
   behind is prevented from scrolling.
 
 To add a bar item, add it to the `nav` on **every** page (the nav is a site nav,
-not a per page one) and mark the current page with `aria-current="page"`.
-`test/bar.test.js` covers the states; `test/page.test.js` checks the links point
-at routes the site serves.
+not a per page one) and mark the current page with `aria-current="page"`. Check
+the solid state, the menu and the link targets by hand on a desktop and a phone
+width before shipping.
 
 ## Motion
 
@@ -110,7 +110,7 @@ at routes the site serves.
   500ms. Nothing animates on a default ease.
 - **Every animation sits inside the `prefers-reduced-motion: no-preference`
   guard, and every scroll timeline inside an `@supports (animation-timeline:
-view())` guard.** Two tests fail the build otherwise.
+view())` guard.** Both guards are required.
 - Scroll reveals use CSS scroll timelines (`animation-timeline: view()`), so
   there is no JavaScript involved and no `window.addEventListener("scroll")`
   anywhere.
@@ -126,7 +126,7 @@ the portfolio on its own domain.
 Rules worth keeping:
 
 - **One `h1` per page**, and it is the thing the page is for. Deeper headings are
-  `h2`, and they never skip a level: a test checks the sequence.
+  `h2`, and they never skip a level.
 - **One action per page.** The bar carries one button, and it is the action that
   page is _missing_ rather than a repeat of the one it already has: the pages
   that explain things send you to the prices, and the prices page sends you to
@@ -154,9 +154,10 @@ does the travelling.
 7. `scripts/build.mjs`: add the file to `PAGE_FILES` and to the `checkLinks`
    list, or its links are never checked.
 8. `README.md`: a row in "What's in here".
-9. A test. `test/terms.test.js` is the model: it checks the page names the
-   seller, answers what a buyer needs, keeps one `h1`, uses each id once, loads
-   only `bar.js`, and obeys the copy rules.
+
+Before shipping, read the page against the rules above: it names the seller,
+answers what a buyer needs, keeps one `h1`, uses each id once, loads only
+`bar.js`, and obeys the copy rules.
 
 ## What was removed, and why
 
@@ -183,24 +184,15 @@ is a signature rather than decoration.
 ## Checking your work
 
 ```bash
-pnpm test          # the full suite for this site
 pnpm format:check  # prettier
 pnpm build         # dist/, and it fails on a broken link
 ```
 
-| Suite                          | What it protects                                                         |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| `style`                        | tokens, contrast, flat backgrounds, upright type, the motion guards      |
-| `bar`                          | the solid state, the menu, and that nothing listens to scroll            |
-| `services`                     | prices, one action per offer, heading order, routes, the copy rules      |
-| `terms`                        | the seller, the buyer's questions, the cancellation right, the data note |
-| `stripe`                       | the payment links against the live Stripe account, and price drift       |
-| `blog`, `blog-entry`           | the blog shell, the editor, and safe rendering of posts                  |
-| `account`, `account-pages`     | reader accounts, orders, comments and their pages                        |
-| `worker`                       | drafts stay private, writes need a signed session and the same origin    |
-| `build`                        | what ships, that nothing leaks a local path, and that no link is broken  |
-| `deploy`                       | credentials stay out of git and out of the image                         |
-| `project`, `server`, `contact` | the project's own promises, the local server and the email links         |
+Then read the change against the rules in this file: tokens, contrast, flat
+backgrounds, upright type, the motion guards, the bar states, the heading order,
+one action per offer, the copy rules and the link targets. `/services` and
+`/terms` are the pages to hold against the Stripe dashboard and the seller's
+details.
 
 Accessibility is checked by hand with Lighthouse, at 390px wide. The expectation
 is **100 for accessibility on every page**, and the only audit allowed to fail is

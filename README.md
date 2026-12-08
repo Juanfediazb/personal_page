@@ -34,7 +34,6 @@ and a rewrite table in the local server. The Worker rewrites `/blog` and
 | `pnpm start`      | Open the static pages at <http://localhost:3000>             |
 | `pnpm dev:worker` | Build, then run the Worker with local D1 and R2 at port 8787 |
 | `pnpm build`      | Write the deployable site to `dist/`                         |
-| `pnpm test`       | Run the tests                                                |
 | `pnpm format`     | Tidy the code with Prettier                                  |
 | `pnpm run deploy` | Build and ship `dist/` to Cloudflare                         |
 
@@ -56,7 +55,7 @@ need the Worker, so use `pnpm dev:worker` when testing them.
 | `migrations/`                                 | Versioned D1 schema changes                                 |
 | `scripts/build.mjs`                           | Assembles `dist/` for Docker and Cloudflare                 |
 | `scripts/deploy.mjs`                          | Builds and uploads, reading credentials from `.secrets`     |
-| `test/`                                       | Tests for the pages, the Worker, the API and the build      |
+| `AGENTS.md`                                   | Working rules for agents on this repository                 |
 | `Dockerfile`, `docker/nginx.conf`             | The container that serves `dist/`                           |
 | `STRIPE_INTEGRATION_TODO.md`                  | Notes on the Stripe catalogue and webhook                   |
 
@@ -120,14 +119,6 @@ changes.
   accounting records, as the ten year invoice duty requires.
 
 The schema is in `migrations/0003_accounts.sql`.
-
-## Tests
-
-`pnpm test` runs suites for the pages, the Worker, blog data and rendering,
-account pages and APIs, services, Stripe, terms, the styles, the bar, the
-local server, the build, the deploy and the project promises. The Stripe
-suite skips its account checks when `STRIPE_SECRET_KEY` is absent, so a fresh
-clone stays green.
 
 ## Conventions
 
