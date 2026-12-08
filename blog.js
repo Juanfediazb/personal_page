@@ -89,6 +89,7 @@ function renderListing(posts) {
       card.append(cover);
     }
     card.append(element("p", "blog-date", dateLabel(post.published_at)));
+    if (post.author_name) card.append(element("p", "blog-author", `by ${post.author_name}`));
     const heading = element("h2", "blog-card-title");
     const link = element("a", "", post.title);
     link.href = `/blog/${encodeURIComponent(post.slug)}`;
@@ -119,6 +120,7 @@ function renderPost(post) {
   const article = element("article", "blog-article");
   const date = element("p", "blog-date", dateLabel(post.published_at));
   article.append(date);
+  if (post.author_name) article.append(element("p", "blog-author", `by ${post.author_name}`));
   if (post.excerpt) article.append(element("p", "blog-post-excerpt", post.excerpt));
   if (post.cover_key) {
     const cover = element("img", "blog-cover");

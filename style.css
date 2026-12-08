@@ -838,6 +838,16 @@ footer .links a:focus-visible {
   font-family: var(--mono);
 }
 
+.composer__author {
+  margin: 0 0 var(--sp-200);
+  color: var(--ink-soft);
+  font-size: var(--fs-sm);
+}
+
+.composer__author::before {
+  content: "Posting as ";
+}
+
 /* -- blog ---------------------------------------------------------------- */
 
 .blog-status {
@@ -856,6 +866,7 @@ footer .links a:focus-visible {
 
 .blog-muted,
 .blog-date,
+.blog-author,
 .blog-caption,
 .blog-draft-meta,
 .blog-field small {

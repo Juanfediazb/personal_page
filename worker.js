@@ -663,8 +663,9 @@ async function handlePublicApi(request, env, url) {
 
   if (url.pathname === "/api/blog/posts" && request.method === "POST") {
     if (!sameOrigin(request)) return error("Request origin could not be verified", 403);
-    const address = request.headers.get("CF-Connecting-IP") || "local";
-    if (await attemptCount(env.DB, "post", address, 20, 60 * 60))
+    const user = await sessionUser(request, env);
+    if (!user) return error("Sign in to post", 401);
+    if (await attemptCount(env.DB, "post", user.id, 20, 60 * 60))
       return error("Too many posts at once. Wait an hour and try again.", 429);
 
     let input;
@@ -711,8 +712,8 @@ async function handlePublicApi(request, env, url) {
     try {
       await env.DB.prepare(
         `INSERT INTO blog_posts
-          (id, slug, title, excerpt, status, template, cover_key, blocks_json, created_at, updated_at, published_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          (id, slug, title, excerpt, status, template, cover_key, blocks_json, created_at, updated_at, published_at, user_id)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
         .bind(
           id,
@@ -726,6 +727,7 @@ async function handlePublicApi(request, env, url) {
           now,
           now,
           now,
+          user.id,
         )
         .run();
     } catch (cause) {
@@ -735,7 +737,7 @@ async function handlePublicApi(request, env, url) {
       return error("The post could not be saved", 500);
     }
 
-    await recordAttempt(env.DB, "post", address);
+    await recordAttempt(env.DB, "post", user.id);
     return json(
       {
         post: {
@@ -750,6 +752,9 @@ async function handlePublicApi(request, env, url) {
           created_at: now,
           updated_at: now,
           published_at: now,
+          user_id: user.id,
+          author_id: user.id,
+          author_name: user.name || "",
         },
       },
       201,
@@ -760,7 +765,7 @@ async function handlePublicApi(request, env, url) {
 
   if (url.pathname === "/api/blog/posts") {
     const { results } = await env.DB.prepare(
-      "SELECT slug, title, excerpt, template, cover_key, published_at FROM blog_posts WHERE status = 'published' ORDER BY published_at DESC LIMIT 100",
+      "SELECT p.slug, p.title, p.excerpt, p.template, p.cover_key, p.published_at, p.user_id, u.name AS author_name, u.id AS author_id FROM blog_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.status = 'published' ORDER BY p.published_at DESC LIMIT 100",
     ).all();
     return json({ posts: results || [] }, 200, { "Cache-Control": "public, max-age=60" });
   }
@@ -770,7 +775,7 @@ async function handlePublicApi(request, env, url) {
     const slug = decodeSlug(match[1]);
     if (!slug) return error("Post not found", 404);
     const row = await env.DB.prepare(
-      "SELECT slug, title, excerpt, template, cover_key, blocks_json, created_at, updated_at, published_at FROM blog_posts WHERE slug = ? AND status = 'published'",
+      "SELECT p.slug, p.title, p.excerpt, p.template, p.cover_key, p.blocks_json, p.created_at, p.updated_at, p.published_at, p.user_id, u.name AS author_name, u.id AS author_id FROM blog_posts p LEFT JOIN users u ON u.id = p.user_id WHERE p.slug = ? AND p.status = 'published'",
     )
       .bind(slug)
       .first();
@@ -1039,6 +1044,9 @@ async function handleAccountApi(request, env, url) {
     }
 
     await env.DB.prepare("DELETE FROM blog_comments WHERE user_id = ?").bind(user.id).run();
+    await env.DB.prepare("UPDATE blog_posts SET user_id = NULL WHERE user_id = ?")
+      .bind(user.id)
+      .run();
     // Orders stay for accounting, without the account attached.
     await env.DB.prepare("UPDATE orders SET user_id = NULL WHERE user_id = ?").bind(user.id).run();
     await env.DB.prepare("DELETE FROM user_sessions WHERE user_id = ?").bind(user.id).run();

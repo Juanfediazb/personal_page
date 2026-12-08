@@ -61,12 +61,12 @@ need the Worker, so use `pnpm dev:worker` when testing them.
 
 ## The blog
 
-The blog uses **Cloudflare D1** for posts and **Cloudflare R2** for images and
-videos. Posts are validated content blocks, never raw HTML; the public page
-uses DOM text nodes so a title or paragraph cannot run as a script.
+The blog uses **Cloudflare D1** for posts. Posts are text only and validated,
+never raw HTML; the public page uses DOM text nodes so a title or paragraph
+cannot run as a script.
 
 - `/blog` lists published posts, `/blog/<address>` shows one.
-- `/blog/write` is the writing desk. Posts are text only and publish straight away, with no password.
+- `/blog/write` is the writing desk. You sign in with your account to post, posts are text only, and they publish straight away with your name on them.
 - Readers with an account can comment on published posts.
 
 ### Local blog development
