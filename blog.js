@@ -89,7 +89,8 @@ function renderListing(posts) {
       card.append(cover);
     }
     card.append(element("p", "blog-date", dateLabel(post.published_at)));
-    if (post.author_name) card.append(element("p", "blog-author", `by ${post.author_name}`));
+    const author = post.author_name || (post.user_id ? "Reader" : "");
+    if (author) card.append(element("p", "blog-author", `by ${author}`));
     const heading = element("h2", "blog-card-title");
     const link = element("a", "", post.title);
     link.href = `/blog/${encodeURIComponent(post.slug)}`;
@@ -127,7 +128,8 @@ function renderPost(post) {
   const article = element("article", "blog-article");
   const date = element("p", "blog-date", dateLabel(post.published_at));
   article.append(date);
-  if (post.author_name) article.append(element("p", "blog-author", `by ${post.author_name}`));
+  const author = post.author_name || (post.user_id ? "Reader" : "");
+  if (author) article.append(element("p", "blog-author", `by ${author}`));
 
   const voteBox = element("div", "blog-votes");
   const likeBtn = element("button", "btn btn--ghost blog-vote", `Like ${post.like_count || 0}`);
@@ -149,6 +151,8 @@ function renderPost(post) {
     dislikeBtn.textContent = `Dislike ${dislikeCount}`;
     likeBtn.classList.toggle("blog-vote--active", currentVote === 1);
     dislikeBtn.classList.toggle("blog-vote--active", currentVote === -1);
+    likeBtn.setAttribute("aria-pressed", String(currentVote === 1));
+    dislikeBtn.setAttribute("aria-pressed", String(currentVote === -1));
   }
   refreshVotes();
 

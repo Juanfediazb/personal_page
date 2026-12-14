@@ -1,7 +1,7 @@
 # personal_page — services, blog and accounts
 
 The personal side of the site: fixed price services with checkout, a blog, and
-reader accounts for orders and comments. Plain HTML and CSS, a small Cloudflare
+reader accounts for orders, posts, comments and votes. Plain HTML and CSS, a small Cloudflare
 Worker for the APIs, and a static build for everything else.
 
 The portfolio (the film, the written work and the coursework) is a **separate**
@@ -65,9 +65,9 @@ The blog uses **Cloudflare D1** for posts. Posts are text only and validated,
 never raw HTML; the public page uses DOM text nodes so a title or paragraph
 cannot run as a script.
 
-- `/blog` lists published posts, `/blog/<address>` shows one.
+- `/blog` lists published posts, `/blog/<address>` shows one, and signed-in readers can like or dislike a post.
 - `/blog/write` is the writing desk. You sign in with your account to post, posts are text only, and they publish straight away with your name on them.
-- Readers with an account can comment on published posts.
+- Readers with an account can comment on published posts and delete their own comments.
 
 ### Local blog development
 
@@ -105,9 +105,9 @@ Swap in live links before sending anyone to `/services`. The amount charged
 lives in Stripe, so check the page and the dashboard together when a price
 changes.
 
-## Accounts, orders and comments
+## Accounts, orders, posts, comments and votes
 
-- `/register`, `/login` and `/account` are the pages. The nav says `Log in`
+- `/register`, `/login` and `/account` are the pages. The nav and footer say `Log in`
   until the Worker session says otherwise, then `Account`.
 - The API lives under `/api/account`: `session`, `register`, `login`, `logout`,
   `orders`, `orders/reconcile`, `password`, and `DELETE /api/account`.

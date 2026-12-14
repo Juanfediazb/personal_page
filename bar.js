@@ -102,21 +102,24 @@ export function activateMenu(bar, { doc = document, view = globalThis } = {}) {
 }
 
 /** The nav says "Log in" until the server says someone is signed in. */
-export async function markSignedIn(link, { fetchImpl = globalThis.fetch } = {}) {
-  if (!link || typeof fetchImpl !== "function") return null;
+export async function markSignedIn(links, { fetchImpl = globalThis.fetch } = {}) {
+  const elements = links?.length ? [...links] : links ? [links] : [];
+  if (elements.length === 0 || typeof fetchImpl !== "function") return null;
 
   try {
     const response = await fetchImpl("/api/account/session", { credentials: "same-origin" });
     if (!response.ok) return null;
     const result = await response.json();
     if (!result || !result.authenticated) return null;
-    link.textContent = "Account";
-    link.href = "/account";
-    link.setAttribute("data-signed-in", "true");
-    if (globalThis.location?.pathname === "/account") {
-      link.setAttribute("aria-current", "page");
-    } else {
-      link.removeAttribute("aria-current");
+    for (const link of elements) {
+      link.textContent = "Account";
+      link.href = "/account";
+      link.setAttribute("data-signed-in", "true");
+      if (globalThis.location?.pathname === "/account") {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
     }
     return result.user || null;
   } catch {
@@ -132,5 +135,5 @@ if (typeof document !== "undefined") {
     activateMenu(bar);
   }
 
-  markSignedIn(document.querySelector("[data-account-link]"));
+  markSignedIn(document.querySelectorAll("[data-account-link]"));
 }
