@@ -21,7 +21,7 @@
   "devDependencies": {
     "cf": "^1.1.0",
     "prettier": "^3.9.10",
-    "wrangler": "^4.151.0"
+    "wrangler": "^4.173.1"
   },
   "dependencies": {
     "stripe": "^23.0.0"
