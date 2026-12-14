@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Personal page — Juan Felipe Diaz Bustamante</title>
+    <meta
+      name="description"
+      content="I am a software engineer that loves to solve issues and to learn ways to do it."
+    />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Personal page — Juan Felipe Diaz Bustamante" />
+    <meta
+      property="og:description"
+      content="I am a software engineer that loves to solve issues and to learn ways to do it."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000000'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='14' font-weight='bold' text-anchor='middle' fill='%237cff6b'%3E:-)%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#personal-main">skip to the personal page</a>
+
+    <div class="sheet">
+      <div class="page">
+        <header class="topbar">
+          <a class="brand" href="/"
+            >Juan Felipe Diaz Bustamante<span class="role"> — personal page</span></a
+          >
+          <nav id="topbar-nav" aria-label="Site">
+            <a href="/services">Services</a>
+            <a href="/blog">Blog</a>
+          </nav>
+          <a class="btn btn--primary" href="/login" data-account-link>Log in</a>
+          <button
+            class="topbar__menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="topbar-nav"
+            aria-label="Menu"
+          >
+            <span class="topbar__bars" aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <main tabindex="-1" id="personal-main">
+          <div class="freedom-intro freedom-intro--article">
+            <div>
+              <h1 class="page-title">Focus on what you want to obtain.</h1>
+              <p class="lede">
+                I am a software engineer that loves to solve issues and to learn ways to do it.
+              </p>
+              <p class="tour">
+                <a class="btn btn--primary" href="/services">See the services</a>
+                <a class="btn" href="/blog">Read the blog</a>
+              </p>
+            </div>
+            <svg class="freedom-mark" viewBox="0 0 240 200" fill="none" aria-hidden="true" hidden>
+              <circle cx="120" cy="100" r="80" stroke="currentColor" stroke-opacity=".3" />
+              <path
+                d="M24 124 Q72 60 120 100 Q168 36 216 60 M48 156 H192"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </div>
+
+          <section class="block" id="services" aria-labelledby="services-title">
+            <div class="rule" aria-hidden="true"></div>
+            <h2 class="heading" id="services-title">Services</h2>
+            <p>
+              Six fixed jobs, from one day of payment setup to a whole website. Each one says what
+              the price buys and what it leaves out, so there are no surprises at checkout.
+            </p>
+            <table class="offers" role="table">
+              <caption>
+                The six services, cheapest first
+              </caption>
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th scope="col" role="columnheader">Service</th>
+                  <th scope="col" role="columnheader">Price</th>
+                  <th scope="col" role="columnheader">Time</th>
+                </tr>
+              </thead>
+              <tbody role="rowgroup">
+                <tr role="row">
+                  <th scope="row" role="rowheader">Stripe implementation</th>
+                  <td class="offers__price" role="cell">€20</td>
+                  <td data-label="time" role="cell">one day</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">A website</th>
+                  <td class="offers__price" role="cell">€100</td>
+                  <td data-label="time" role="cell">five working days</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">An API</th>
+                  <td class="offers__price" role="cell">€200</td>
+                  <td data-label="time" role="cell">about a week</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">AI implementation</th>
+                  <td class="offers__price" role="cell">€300</td>
+                  <td data-label="time" role="cell">one week</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">Code maintenance and repair</th>
+                  <td class="offers__price" role="cell">€200</td>
+                  <td data-label="time" role="cell">about a week</td>
+                </tr>
+                <tr role="row">
+                  <th scope="row" role="rowheader">The whole website service</th>
+                  <td class="offers__price" role="cell">€500</td>
+                  <td data-label="time" role="cell">two weeks</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="more"><a href="/services">see what each one buys</a></p>
+          </section>
+
+          <section class="block" id="blog" aria-labelledby="blog-title">
+            <div class="rule" aria-hidden="true"></div>
+            <h2 class="heading" id="blog-title">Blog</h2>
+            <p>
+              Notes on creative freedom, independent thinking, and building a web you can call your
+              own. Posts are written by hand and published when they are done.
+            </p>
+            <ul class="leaders">
+              <li class="leader">
+                <span class="k">ideas</span><span class="fill" aria-hidden="true"></span
+                ><span class="v">why a small page can beat a heavy tool</span>
+              </li>
+              <li class="leader">
+                <span class="k">practice</span><span class="fill" aria-hidden="true"></span
+                ><span class="v">how I design, write and ship the work</span>
+              </li>
+              <li class="leader">
+                <span class="k">people</span><span class="fill" aria-hidden="true"></span
+                ><span class="v">readers with an account can join the conversation</span>
+              </li>
+            </ul>
+            <p class="more"><a href="/blog">read the latest posts</a></p>
+          </section>
+
+          <section class="block" id="account" aria-labelledby="account-title">
+            <div class="rule" aria-hidden="true"></div>
+            <h2 class="heading" id="account-title">Your account</h2>
+            <p>
+              Sign in to keep your orders in one place and comment on published posts. The button in
+              the top right takes you there, and it changes to your account once you are signed in.
+            </p>
+            <p class="more"><a href="/login">sign in or create an account</a></p>
+          </section>
+        </main>
+
+        <footer class="block">
+          <div class="rule rule--thin" aria-hidden="true"></div>
+          <p class="eof">Thanks for reading! :-)</p>
+          <p class="links">
+            <a href="/services">Services</a>
+            <a href="/blog">Blog</a>
+            <a href="/terms">Terms and privacy</a>
+            <a
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jfdiazbus%40gmail.com"
+              target="_blank"
+              rel="noopener"
+              >Email</a
+            >
+          </p>
+        </footer>
+      </div>
+    </div>
+
+    <script type="module" src="/bar.js"></script>
+  </body>
+</html>

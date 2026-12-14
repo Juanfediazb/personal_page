@@ -1,0 +1,14 @@
+/style.css
+  Cache-Control: public, max-age=3600
+
+/bar.js
+  Cache-Control: public, max-age=3600
+
+/blog.js
+  Cache-Control: public, max-age=3600
+
+/blog-write.js
+  Cache-Control: public, max-age=3600
+
+/account.js
+  Cache-Control: public, max-age=3600
